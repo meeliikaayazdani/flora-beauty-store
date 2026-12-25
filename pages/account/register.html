@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ثبت نام در فروشگاه فلورا">
+    <title>ثبت نام | فلورا</title>
+</head>
+<body>
+
+    <header>
+        <h1>ثبت نام در فلورا</h1>
+        <p>برای ایجاد حساب کاربری، اطلاعات خود را وارد کنید.</p>
+    </header>
+
+    <main>
+        <section aria-labelledby="register-title">
+            <h2 id="register-title">ایجاد حساب کاربری</h2>
+
+            <form id="registerForm">
+
+                <div>
+                    <label for="firstName">نام:</label>
+                    <input
+                        type="text"
+                        id="firstName"
+                        name="firstName"
+                        placeholder="نام خود را وارد کنید"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="lastName">نام خانوادگی:</label>
+                    <input
+                        type="text"
+                        id="lastName"
+                        name="lastName"
+                        placeholder="نام خانوادگی خود را وارد کنید"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="email">ایمیل:</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="example@email.com"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="phone">شماره موبایل:</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="09123456789"
+                        pattern="09[0-9]{9}"
+                        maxlength="11"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="password">رمز عبور:</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        minlength="8"
+                        placeholder="حداقل ۸ کاراکتر"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="confirmPassword">تکرار رمز عبور:</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        placeholder="رمز عبور را مجدداً وارد کنید"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <input
+                        type="checkbox"
+                        id="acceptRules"
+                        name="acceptRules"
+                        required
+                    >
+                    <label for="acceptRules">
+                        قوانین و مقررات سایت را می‌پذیرم.
+                    </label>
+                </div>
+
+                <button type="submit">ثبت نام</button>
+
+            </form>
+
+            <p>
+                قبلاً ثبت نام کرده‌اید؟
+                <a href="login.html">ورود به حساب کاربری</a>
+            </p>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>تمام حقوق این سایت متعلق به فلورا است.</p>
+    </footer>
+<script type="module" src="../../js/account/auth.js"></script>
+</body>
+</html>

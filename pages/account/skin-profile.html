@@ -1,0 +1,648 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="تجربه اختصاصی شناخت پوست در فلورا">
+    <title>Skin Discovery | Flora</title>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="flora-header">
+        <a href="../../index.html" class="flora-logo">FLORA</a>
+
+        <nav>
+            <a href="profile.html">حساب من</a>
+            <a href="skin-profile.html" aria-current="page">شناخت پوست</a>
+            <a href="consultation.html">مشاوره</a>
+        </nav>
+    </header>
+
+
+    <main class="skin-discovery">
+
+        <!-- Hero -->
+        <section class="skin-hero">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">YOUR SKIN, YOUR STORY</span>
+
+                <h1>
+                    زیبایی از شناخت پوست شروع می‌شود.
+                </h1>
+
+                <p>
+                    چند سؤال کوتاه درباره پوستت جواب بده تا
+                    فلورا بهتر با نیازها و سلیقه مراقبتی تو آشنا بشه.
+                </p>
+
+                <div class="hero-meta">
+                    <span>۵ مرحله کوتاه</span>
+                    <span>حدود ۲ دقیقه</span>
+                    <span>پروفایل اختصاصی تو</span>
+                </div>
+
+            </div>
+
+            <div class="hero-visual" aria-hidden="true">
+                <div class="visual-caption">
+                    <span>FLORA SKIN LAB</span>
+                    <span>01 / DISCOVER</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Quiz -->
+        <section class="skin-quiz" aria-label="آزمون شناخت پوست">
+
+            <div class="quiz-topbar">
+
+                <div class="quiz-progress-info">
+                    <span id="stepLabel">مرحله ۱ از ۵</span>
+                    <span id="progressPercent">۲۰٪</span>
+                </div>
+
+                <div
+                    class="progress-track"
+                    role="progressbar"
+                    aria-label="میزان تکمیل آزمون"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="20"
+                    id="progressTrack">
+
+                    <div class="progress-fill" id="progressFill"></div>
+
+                </div>
+
+            </div>
+
+
+            <form id="skinProfileForm">
+
+                <!-- STEP 1 -->
+                <section class="quiz-step active" data-step="1">
+
+                    <span class="step-eyebrow">01 — SKIN TYPE</span>
+
+                    <h2>پوستت رو چطور توصیف می‌کنی؟</h2>
+
+                    <p class="step-description">
+                        بعد از شست‌وشوی صورت و حدود ۳۰ دقیقه بدون استفاده از محصول،
+                        پوستت معمولاً چه حسی داره؟
+                    </p>
+
+                    <div class="choice-grid skin-type-grid">
+
+                        <label class="choice-card">
+                            <input type="radio" name="skinType" value="normal" required>
+
+                            <span class="choice-image skin-normal"></span>
+
+                            <span class="choice-content">
+                                <strong>معمولی</strong>
+                                <small>نه خیلی چرب، نه خیلی خشک</small>
+                            </span>
+
+                        </label>
+
+
+                        <label class="choice-card">
+                            <input type="radio" name="skinType" value="dry">
+
+                            <span class="choice-image skin-dry"></span>
+
+                            <span class="choice-content">
+                                <strong>خشک</strong>
+                                <small>احساس کشیدگی و کمبود رطوبت</small>
+                            </span>
+
+                        </label>
+
+
+                        <label class="choice-card">
+                            <input type="radio" name="skinType" value="oily">
+
+                            <span class="choice-image skin-oily"></span>
+
+                            <span class="choice-content">
+                                <strong>چرب</strong>
+                                <small>براق شدن و ترشح چربی بیشتر</small>
+                            </span>
+
+                        </label>
+
+
+                        <label class="choice-card">
+                            <input type="radio" name="skinType" value="combination">
+
+                            <span class="choice-image skin-combination"></span>
+
+                            <span class="choice-content">
+                                <strong>مختلط</strong>
+                                <small>چربی در ناحیه T و خشکی در گونه‌ها</small>
+                            </span>
+
+                        </label>
+
+
+                        <label class="choice-card">
+                            <input type="radio" name="skinType" value="sensitive">
+
+                            <span class="choice-image skin-sensitive"></span>
+
+                            <span class="choice-content">
+                                <strong>حساس</strong>
+                                <small>واکنش سریع به بعضی محصولات</small>
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                </section>
+
+
+                <!-- STEP 2 -->
+                <section class="quiz-step" data-step="2" hidden>
+
+                    <span class="step-eyebrow">02 — SKIN CONCERNS</span>
+
+                    <h2>دوست داری کدوم ویژگی پوستت بهتر بشه؟</h2>
+
+                    <p class="step-description">
+                        دغدغه‌هایی رو انتخاب کن که در حال حاضر برات مهم‌ترن.
+                        می‌تونی چند مورد رو انتخاب کنی.
+                    </p>
+
+                    <div class="choice-grid concern-grid">
+
+                        <label class="choice-card">
+                            <input type="checkbox" name="skinProblems" value="acne">
+                            <span class="choice-icon">01</span>
+                            <span class="choice-content">
+                                <strong>جوش و آکنه</strong>
+                                <small>جوش‌های مکرر و التهابی</small>
+                            </span>
+                        </label>
+
+                        <label class="choice-card">
+                            <input type="checkbox" name="skinProblems" value="dark_spots">
+                            <span class="choice-icon">02</span>
+                            <span class="choice-content">
+                                <strong>لک و تیرگی</strong>
+                                <small>ناهمگونی رنگ پوست</small>
+                            </span>
+                        </label>
+
+                        <label class="choice-card">
+                            <input type="checkbox" name="skinProblems" value="dryness">
+                            <span class="choice-icon">03</span>
+                            <span class="choice-content">
+                                <strong>خشکی و کم‌آبی</strong>
+                                <small>پوسته‌ریزی و کشیدگی</small>
+                            </span>
+                        </label>
+
+                        <label class="choice-card">
+                            <input type="checkbox" name="skinProblems" value="redness">
+                            <span class="choice-icon">04</span>
+                            <span class="choice-content">
+                                <strong>قرمزی و التهاب</strong>
+                                <small>قرمزی و تحریک‌پذیری</small>
+                            </span>
+                        </label>
+
+                        <label class="choice-card">
+                            <input type="checkbox" name="skinProblems" value="pores">
+                            <span class="choice-icon">05</span>
+                            <span class="choice-content">
+                                <strong>منافذ قابل مشاهده</strong>
+                                <small>بافت ناهموار و منافذ باز</small>
+                            </span>
+                        </label>
+
+                        <label class="choice-card">
+                            <input type="checkbox" name="skinProblems" value="wrinkles">
+                            <span class="choice-icon">06</span>
+                            <span class="choice-content">
+                                <strong>خطوط و چین‌وچروک</strong>
+                                <small>خطوط ریز و کاهش استحکام</small>
+                            </span>
+                        </label>
+
+                        <label class="choice-card">
+                            <input type="checkbox" name="skinProblems" value="dullness">
+                            <span class="choice-icon">07</span>
+                            <span class="choice-content">
+                                <strong>کدری پوست</strong>
+                                <small>کمبود شفافیت و شادابی</small>
+                            </span>
+                        </label>
+
+                        <label class="choice-card">
+                            <input type="checkbox" name="skinProblems" value="blackheads">
+                            <span class="choice-icon">08</span>
+                            <span class="choice-content">
+                                <strong>جوش سرسیاه</strong>
+                                <small>به‌خصوص در ناحیه بینی</small>
+                            </span>
+                        </label>
+
+                        <label class="choice-card">
+                            <input type="checkbox" name="skinProblems" value="none">
+                            <span class="choice-icon">09</span>
+                            <span class="choice-content">
+                                <strong>دغدغه خاصی ندارم</strong>
+                                <small>فقط می‌خوام از پوستم مراقبت کنم</small>
+                            </span>
+                        </label>
+
+                    </div>
+
+                </section>
+
+
+                <!-- STEP 3 -->
+                <section class="quiz-step" data-step="3" hidden>
+
+                    <span class="step-eyebrow">03 — YOUR SKIN GOALS</span>
+
+                    <h2>از روتین پوستی‌ات چه انتظاری داری؟</h2>
+
+                    <p class="step-description">
+                        اولویت‌های مراقبتی خودت رو انتخاب کن.
+                    </p>
+
+                    <div class="choice-grid goal-grid">
+
+                        <label class="choice-card">
+                            <input type="checkbox" name="skinGoals" value="hydration">
+                            <span class="goal-symbol">H</span>
+                            <span class="choice-content">
+                                <strong>آبرسانی عمیق</strong>
+                                <small>حفظ رطوبت و لطافت پوست</small>
+                            </span>
+                        </label>
+
+                        <label class="choice-card">
+                            <input type="checkbox" name="skinGoals" value="acne_control">
+                            <span class="goal-symbol">A</span>
+                            <span class="choice-content">
+                                <strong>کنترل جوش</strong>
+                                <small>کمک به بهبود ظاهر پوست مستعد جوش</small>
+                            </span>
+                        </label>
+
+                        <label class="choice-card">
+                            <input type="checkbox" name="skinGoals" value="brightening">
+                            <span class="goal-symbol">G</span>
+                            <span class="choice-content">
+                                <strong>شفافیت و درخشندگی</strong>
+                                <small>بهبود ظاهر تیرگی و کدری</small>
+                            </span>
+                        </label>
+
+                        <label class="choice-card">
+                            <input type="checkbox" name="skinGoals" value="anti_aging">
+                            <span class="goal-symbol">Y</span>
+                            <span class="choice-content">
+                                <strong>مراقبت ضدچروک</strong>
+                                <small>مراقبت از خطوط ظریف پوست</small>
+                            </span>
+                        </label>
+
+                        <label class="choice-card">
+                            <input type="checkbox" name="skinGoals" value="skin_barrier">
+                            <span class="goal-symbol">B</span>
+                            <span class="choice-content">
+                                <strong>تقویت سد دفاعی</strong>
+                                <small>حفظ تعادل و آرامش پوست</small>
+                            </span>
+                        </label>
+
+                        <label class="choice-card">
+                            <input type="checkbox" name="skinGoals" value="skin_health">
+                            <span class="goal-symbol">S</span>
+                            <span class="choice-content">
+                                <strong>سلامت عمومی پوست</strong>
+                                <small>حفظ شادابی و تعادل پوست</small>
+                            </span>
+                        </label>
+
+                    </div>
+
+                </section>
+
+
+                <!-- STEP 4 -->
+                <section class="quiz-step" data-step="4" hidden>
+
+                    <span class="step-eyebrow">04 — YOUR ROUTINE</span>
+
+                    <h2>داستان مراقبت از پوستت چطوره؟</h2>
+
+                    <p class="step-description">
+                        کمی درباره عادت‌های مراقبتی و محصولاتی که استفاده می‌کنی بگو.
+                    </p>
+
+
+                    <div class="question-block">
+
+                        <h3>در حال حاضر چه روتینی داری؟</h3>
+
+                        <div class="stacked-choices">
+
+                            <label class="choice-card">
+                                <input type="radio" name="routineLevel" value="beginner" required>
+                                <span class="choice-content">
+                                    <strong>هنوز شروع نکردم</strong>
+                                    <small>می‌خوام یک روتین ساده داشته باشم.</small>
+                                </span>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="routineLevel" value="basic">
+                                <span class="choice-content">
+                                    <strong>روتین ساده دارم</strong>
+                                    <small>مثل شوینده و مرطوب‌کننده.</small>
+                                </span>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="routineLevel" value="regular">
+                                <span class="choice-content">
+                                    <strong>روتین منظم دارم</strong>
+                                    <small>چند محصول را به‌صورت روزانه استفاده می‌کنم.</small>
+                                </span>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="routineLevel" value="advanced">
+                                <span class="choice-content">
+                                    <strong>روتین تخصصی دارم</strong>
+                                    <small>از سرم‌ها و محصولات فعال هم استفاده می‌کنم.</small>
+                                </span>
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="question-block">
+
+                        <h3>معمولاً از چه محصولاتی استفاده می‌کنی؟</h3>
+
+                        <div class="compact-choices">
+
+                            <label>
+                                <input type="checkbox" name="currentProducts" value="cleanser">
+                                شوینده
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="currentProducts" value="moisturizer">
+                                مرطوب‌کننده
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="currentProducts" value="sunscreen">
+                                ضدآفتاب
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="currentProducts" value="serum">
+                                سرم
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="currentProducts" value="toner">
+                                تونر
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="currentProducts" value="exfoliator">
+                                لایه‌بردار
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="currentProducts" value="none">
+                                هیچ‌کدام
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- STEP 5 -->
+                <section class="quiz-step" data-step="5" hidden>
+
+                    <span class="step-eyebrow">05 — YOUR PREFERENCES</span>
+
+                    <h2>چه چیزهایی در انتخاب محصول برات مهمه؟</h2>
+
+                    <p class="step-description">
+                        این مرحله به فلورا کمک می‌کنه پیشنهادهای مناسب‌تری ارائه بده.
+                    </p>
+
+
+                    <div class="question-block">
+
+                        <h3>چه نوع محصولاتی رو ترجیح می‌دی؟</h3>
+
+                        <div class="stacked-choices">
+
+                            <label class="choice-card">
+                                <input type="radio" name="productPreference" value="natural">
+                                <span class="choice-content">
+                                    <strong>ترکیبات طبیعی</strong>
+                                    <small>محصولات با تمرکز بر ترکیبات طبیعی</small>
+                                </span>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="productPreference" value="dermatological">
+                                <span class="choice-content">
+                                    <strong>درماتولوژیک</strong>
+                                    <small>محصولات تخصصی مراقبت از پوست</small>
+                                </span>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="productPreference" value="fragrance_free">
+                                <span class="choice-content">
+                                    <strong>بدون عطر</strong>
+                                    <small>محصولات فاقد رایحه افزوده</small>
+                                </span>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="productPreference" value="lightweight">
+                                <span class="choice-content">
+                                    <strong>بافت سبک</strong>
+                                    <small>محصولات با جذب و بافت سبک</small>
+                                </span>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="productPreference" value="no_preference">
+                                <span class="choice-content">
+                                    <strong>محدودیت خاصی ندارم</strong>
+                                </span>
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="question-block">
+
+                        <h3>محدوده بودجه خرید محصولاتت چقدره؟</h3>
+
+                        <div class="compact-choices">
+
+                            <label>
+                                <input type="radio" name="budget" value="economical">
+                                اقتصادی
+                            </label>
+
+                            <label>
+                                <input type="radio" name="budget" value="medium">
+                                متوسط
+                            </label>
+
+                            <label>
+                                <input type="radio" name="budget" value="premium">
+                                بالارده
+                            </label>
+
+                            <label>
+                                <input type="radio" name="budget" value="no_limit">
+                                بدون محدودیت مشخص
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="question-block">
+
+                        <h3>محدودیت یا حساسیت خاصی داری؟</h3>
+
+                        <div class="compact-choices">
+
+                            <label>
+                                <input type="radio" name="allergy" value="yes" required>
+                                بله
+                            </label>
+
+                            <label>
+                                <input type="radio" name="allergy" value="no">
+                                خیر
+                            </label>
+
+                        </div>
+
+                        <label for="allergyDetails">
+                            اگر بله، نام ماده یا محصول حساسیت‌زا رو بنویس.
+                        </label>
+
+                        <textarea
+                            id="allergyDetails"
+                            name="allergyDetails"
+                            rows="3"
+                            placeholder="توضیحات حساسیت..."
+                        ></textarea>
+
+                    </div>
+
+
+                    <div class="question-block">
+
+                        <label for="skinDescription">
+                            نکته دیگری درباره پوستت هست که بخوای با فلورا در میون بذاری؟
+                        </label>
+
+                        <textarea
+                            id="skinDescription"
+                            name="skinDescription"
+                            rows="4"
+                            placeholder="اینجا برامون بنویس..."
+                        ></textarea>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Result -->
+                <section class="quiz-result" id="skinResult" hidden>
+
+                    <span class="result-eyebrow">YOUR FLORA PROFILE</span>
+
+                    <h2>پرونده پوستی تو آماده است.</h2>
+
+                    <p>
+                        اطلاعاتت ثبت شده و می‌تونی در هر زمان اون‌ها رو ویرایش کنی.
+                    </p>
+
+                    <div id="skinResultSummary"></div>
+
+                    <button type="submit" id="saveSkinProfile">
+                        ذخیره پرونده پوستی
+                    </button>
+
+                </section>
+
+
+                <!-- Navigation -->
+                <div class="quiz-navigation" id="quizNavigation">
+
+                    <button type="button" id="previousStep" disabled>
+                        مرحله قبل
+                    </button>
+
+                    <button type="button" id="nextStep">
+                        ادامه
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- Note -->
+        <aside class="skin-disclaimer">
+            اطلاعات این آزمون بر اساس پاسخ‌های خودت ثبت می‌شود
+            و جایگزین تشخیص یا مشاوره پزشکی نیست.
+        </aside>
+
+
+    </main>
+
+
+    <footer class="flora-footer">
+        <p>FLORA — BEAUTY BEGINS WITH YOU</p>
+        <a href="profile.html">بازگشت به حساب کاربری</a>
+    </footer>
+
+
+    <script type="module" src="../../js/account/skin-profile.js"></script>
+
+</body>
+</html>

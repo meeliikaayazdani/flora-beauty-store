@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="مدیریت اطلاعات حساب کاربری در فلورا">
+
+    <title>پروفایل کاربری | فلورا</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>حساب کاربری من</h1>
+        <p>اطلاعات شخصی خود را مشاهده و ویرایش کنید.</p>
+    </header>
+
+    <main>
+
+        <!-- اطلاعات شخصی کاربر -->
+        <section aria-labelledby="profile-title">
+
+            <h2 id="profile-title">اطلاعات شخصی</h2>
+
+            <form id="profileForm">
+
+                <div>
+                    <label for="firstName">نام:</label>
+                    <input
+                        type="text"
+                        id="firstName"
+                        name="firstName"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="lastName">نام خانوادگی:</label>
+                    <input
+                        type="text"
+                        id="lastName"
+                        name="lastName"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="email">ایمیل:</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="phone">شماره موبایل:</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        pattern="09[0-9]{9}"
+                        maxlength="11"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="birthDate">تاریخ تولد:</label>
+                    <input
+                        type="date"
+                        id="birthDate"
+                        name="birthDate"
+                    >
+                </div>
+
+                <div>
+                    <label for="gender">جنسیت:</label>
+
+                    <select id="gender" name="gender">
+                        <option value="">انتخاب کنید</option>
+                        <option value="female">زن</option>
+                        <option value="male">مرد</option>
+                        <option value="other">ترجیح می‌دهم اعلام نکنم</option>
+                    </select>
+                </div>
+
+                <button type="submit">
+                    ذخیره تغییرات
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- مدیریت حساب کاربری -->
+        <nav aria-label="بخش‌های پروفایل">
+
+            <h2>مدیریت حساب</h2>
+
+            <ul>
+                <li>
+                    <a href="skin-profile.html">
+                        پروفایل پوستی من
+                    </a>
+                </li>
+
+                <li>
+                    <a href="consultation.html">
+                        مشاوره پوستی
+                    </a>
+                </li>
+            </ul>
+
+        </nav>
+
+
+        <!-- خروج از حساب -->
+        <section aria-label="خروج از حساب کاربری">
+
+            <button type="button" id="logoutButton">
+                خروج از حساب کاربری
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>تمام حقوق این سایت متعلق به فلورا است.</p>
+    </footer>
+
+
+    <!-- اتصال فایل JavaScript -->
+    <script type="module" src="../../js/account/profile.js"></script>
+
+</body>
+</html>
