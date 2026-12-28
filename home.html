@@ -44,6 +44,241 @@
       $axure.utils.getOtherPath = function() { return 'resources/Other.html'; };
       $axure.utils.getReloadPath = function() { return 'resources/reload.html'; };
     </script>
+   
+<style>
+/* پس‌زمینه تار و محو پنجره */
+.flora-login-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: none;
+    align-items: center !important;
+    justify-content: center !important;
+    background: rgba(35, 45, 38, 0.48) !important;
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+    z-index: 999999 !important;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* کارت شیشه‌ای با گرادیان سبز و صورتی */
+#u27 .flora-login-card {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    padding: 42px 38px;
+    box-sizing: border-box;
+
+    background: linear-gradient(
+        135deg,
+        rgba(174, 220, 185, 0.48),
+        rgba(244, 190, 214, 0.52)
+    ) !important;
+
+    backdrop-filter: blur(28px) saturate(170%);
+    -webkit-backdrop-filter: blur(28px) saturate(170%);
+
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 25px;
+
+    box-shadow:
+        0 18px 55px rgba(25, 55, 38, 0.22),
+        inset 0 1px 2px rgba(255, 255, 255, 0.65);
+
+    animation: floraModalShow 0.3s ease;
+}
+
+/* انیمیشن باز شدن */
+@keyframes floraModalShow {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* عنوان خوش‌آمدگویی */
+#u27 .flora-login-card h2 {
+    text-align: center !important;
+    direction: rtl;
+    color: #315f43;
+    font-size: 25px;
+    font-weight: bold;
+    margin: 0 0 12px;
+}
+
+/* توضیحات زیر عنوان */
+#u27 .flora-login-card > p:not(.flora-register-text) {
+    text-align: center !important;
+    direction: rtl;
+    color: #536b5b;
+    font-size: 14px;
+    line-height: 2;
+    margin: 0 0 25px;
+}
+
+/* گروه فیلدها */
+#u27 .flora-form-group {
+    width: 100%;
+    margin-bottom: 19px;
+    direction: rtl !important;
+    text-align: right !important;
+}
+
+/* عنوان ایمیل و رمز عبور */
+#u27 .flora-form-group label {
+    display: block !important;
+    width: 100%;
+    text-align: right !important;
+    direction: rtl !important;
+    color: #355b43;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+/* کادرهای ورود */
+#u27 .flora-form-group input {
+    display: block;
+    width: 100%;
+    height: 49px;
+    padding: 0 15px;
+
+    direction: rtl !important;
+    text-align: right !important;
+
+    background: rgba(255, 255, 255, 0.48) !important;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 12px;
+
+    color: #344b3b;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    transition: 0.25s;
+}
+
+#u27 .flora-form-group input:focus {
+    background: rgba(255, 255, 255, 0.72) !important;
+    border-color: #6b9e7b;
+    box-shadow: 0 0 0 3px rgba(91, 153, 108, 0.15);
+}
+
+/* پیام خطا */
+#u27 .flora-login-error {
+    text-align: right;
+    direction: rtl;
+    color: #a83f5c;
+    background: rgba(255, 230, 237, 0.75);
+    border: 1px solid rgba(210, 120, 145, 0.3);
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 13px;
+}
+
+#u27 [hidden] {
+    display: none !important;
+}
+
+/* دکمه ورود */
+#u27 .flora-login-button {
+    display: block;
+    width: 100%;
+    height: 49px;
+    margin-top: 22px;
+
+    background: linear-gradient(
+        100deg,
+        #477e59,
+        #6b9b78
+    ) !important;
+
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+#u27 .flora-login-button:hover {
+    background: linear-gradient(
+        100deg,
+        #356c49,
+        #588b68
+    ) !important;
+
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(55, 110, 73, 0.25);
+}
+
+/* ثبت‌نام وسط‌چین */
+#u27 .flora-register-text {
+    display: block;
+    width: 100%;
+    text-align: center !important;
+    direction: rtl;
+    color: #536b5b;
+    font-size: 14px;
+    margin: 24px 0 0;
+}
+
+#u27 .flora-register-text a {
+    color: #356f4b;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+#u27 .flora-register-text a:hover {
+    color: #bd6b89;
+    text-decoration: underline;
+}
+
+/* دکمه بستن */
+#u27 #floraCloseLogin {
+    position: absolute;
+    top: 16px;
+    left: 17px;
+    width: 35px;
+    height: 35px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.45);
+    color: #52715b;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#u27 #floraCloseLogin:hover {
+    background: rgba(255, 225, 236, 0.8);
+    color: #b45d7b;
+    transform: rotate(90deg);
+}
+
+/* نمایش در موبایل */
+@media (max-width: 480px) {
+    #u27 .flora-login-card {
+        padding: 38px 23px;
+        border-radius: 20px;
+    }
+
+    #u27 .flora-login-card h2 {
+        font-size: 22px;
+    }
+}
+</style>
+
   </head>
   <body>
     <div id="base" class="">
@@ -217,17 +452,65 @@
       </div>
 
       <!-- Unnamed (Dynamic Panel) -->
-      <div id="u27" class="ax_default ax_default_hidden" style="display:none; visibility: hidden">
-        <div id="u27_state0" class="panel_state" data-label="State1" style="">
-          <div id="u27_state0_content" class="panel_state_content">
+       <div id="u27" class="flora-login-overlay"
+     style="display: none; visibility: hidden;">
 
-            <!-- Unnamed (Rectangle) -->
-            <div id="u28" class="ax_default box_1">
-              <div id="u28_div" class=""></div>
-              <div id="u28_text" class="text " style="display:none; visibility: hidden">
-                <p></p>
-              </div>
+    <div class="flora-login-card">
+
+        <button type="button"
+                id="floraCloseLogin"
+                class="flora-close-button">
+            ×
+        </button>
+
+        <h2>به فلورا خوش آمدی</h2>
+        <p>برای ورود به حساب کاربری اطلاعاتت رو وارد کن.</p>
+
+        <form id="loginForm" data-login-mode="modal">
+
+            <div class="flora-form-group">
+                <label for="email">ایمیل یا شماره موبایل:</label>
+
+                <input
+                    type="text"
+                    id="email"
+                    name="email"
+                    placeholder="ایمیل یا شماره موبایل"
+                    required
+                >
             </div>
+
+            <div class="flora-form-group">
+                <label for="password">رمز عبور:</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="رمز عبور"
+                    required
+                >
+            </div>
+
+            <p id="loginMessage"
+               class="flora-login-error"
+               role="alert"
+               hidden>
+            </p>
+
+            <button type="submit" class="flora-login-button">
+                ورود
+            </button>
+
+        </form>
+
+        <p class="flora-register-text">
+            حساب کاربری نداری؟
+            <a href="pages/account/register.html">ثبت‌نام کن</a>
+        </p>
+
+    </div>
+</div>
 
             <!-- Unnamed (Rectangle) -->
             <div id="u29" class="ax_default paragraph">
@@ -364,6 +647,20 @@
         </div>
       </div>
 
+      
+      <!-- ورود کارشناس -->
+<div id="floraExpertEntry" class="ax_default label">
+    <div id="floraExpertEntry_div"></div>
+
+    <div id="floraExpertEntry_text" class="text">
+        <p>
+            <a href="pages/expert/login.html">
+                ورود کارشناس
+            </a>
+        </p>
+    </div>
+</div>
+
       <!-- Unnamed (Rectangle) -->
       <div id="u46" class="ax_default label">
         <div id="u46_div" class=""></div>
@@ -389,5 +686,112 @@
       </div>
     </div>
     <script src="resources/scripts/axure/ios.js"></script>
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const modal = document.getElementById("u27");
+        const loginButton = document.getElementById("u45");
+        const closeButton = document.getElementById("floraCloseLogin");
+        const loginCard = document.querySelector(".flora-login-card");
+
+        // تغییر نوشته دکمه ورود به حساب کاربری
+        function updateAccountButton() {
+
+            const accountText = document.querySelector("#u45_text span");
+
+            if (accountText) {
+
+                if (localStorage.getItem("floraLoggedIn") === "true") {
+                    accountText.textContent = "حساب کاربری";
+                } else {
+                    accountText.textContent = "ورود/عضویت";
+                }
+            }
+        }
+
+        // باز کردن پنجره ورود
+        function openLoginModal() {
+
+            if (modal) {
+                modal.style.display = "flex";
+                modal.style.visibility = "visible";
+            }
+        }
+
+        // بستن پنجره ورود
+        function closeLoginModal() {
+
+            if (modal) {
+                modal.style.display = "none";
+                modal.style.visibility = "hidden";
+            }
+        }
+
+        // کلیک روی ورود/عضویت در صفحه اصلی
+        if (loginButton) {
+
+            loginButton.addEventListener("click", function (event) {
+
+                event.preventDefault();
+                event.stopImmediatePropagation();
+
+                if (localStorage.getItem("floraLoggedIn") === "true") {
+
+                    window.location.href = "pages/account/profile.html";
+
+                } else {
+
+                    openLoginModal();
+                }
+
+            }, true);
+        }
+
+        // دکمه بستن پنجره
+        if (closeButton) {
+            closeButton.addEventListener("click", closeLoginModal);
+        }
+
+        // بستن پنجره با کلیک روی فضای تاریک اطراف
+        if (modal) {
+
+            modal.addEventListener("click", function (event) {
+
+                if (event.target === modal) {
+                    closeLoginModal();
+                }
+            });
+        }
+
+        // جلوگیری از بسته شدن پنجره با کلیک داخل فرم
+        if (loginCard) {
+            loginCard.addEventListener("click", function (event) {
+                event.stopPropagation();
+            });
+        }
+
+        // بستن پنجره با کلید Escape
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+                closeLoginModal();
+            }
+        });
+
+        // بعد از ورود موفق
+        document.addEventListener("flora:login-success", function () {
+
+            closeLoginModal();
+            updateAccountButton();
+
+        });
+
+        // بررسی وضعیت ورود هنگام باز شدن صفحه
+        updateAccountButton();
+
+    });
+</script>
+
+<script type="module" src="js/account/auth.js"></script>
   </body>
 </html>

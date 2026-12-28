@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="داشبورد کارشناس پوست فلورا">
+    <title>داشبورد کارشناس | فلورا</title>
+    <link rel="stylesheet" href="../../css/expert/expert.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>پنل کارشناس فلورا</h1>
+        <p>به بخش مدیریت درخواست‌های مشاوره خوش آمدید.</p>
+
+        <button type="button" id="expertLogout">
+            خروج از حساب کارشناس
+        </button>
+    </header>
+
+    <main>
+
+        <section aria-labelledby="dashboardTitle">
+
+            <h2 id="dashboardTitle">مدیریت درخواست‌های مشاوره</h2>
+
+            <div id="consultationStatistics">
+
+                <div>
+                    <h3>کل درخواست‌ها</h3>
+                    <p id="totalRequests">۰</p>
+                </div>
+
+                <div>
+                    <h3>در انتظار بررسی</h3>
+                    <p id="pendingRequests">۰</p>
+                </div>
+
+                <div>
+                    <h3>در حال بررسی</h3>
+                    <p id="reviewingRequests">۰</p>
+                </div>
+
+                <div>
+                    <h3>پاسخ داده شده</h3>
+                    <p id="answeredRequests">۰</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section aria-labelledby="requestsTitle">
+
+            <h2 id="requestsTitle">فهرست درخواست‌های مشتریان</h2>
+
+            <div id="consultationList">
+
+                <p id="emptyMessage">
+                    در حال دریافت درخواست‌ها...
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>تمام حقوق این سایت متعلق به فلورا است.</p>
+    </footer>
+
+    <script type="module" src="../../js/expert/dashboard.js"></script>
+
+</body>
+</html>

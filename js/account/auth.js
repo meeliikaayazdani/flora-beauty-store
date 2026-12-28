@@ -3,7 +3,10 @@ import FloraStorage from "../common/storage.js";
 
 document.addEventListener("DOMContentLoaded", function () {
 
+    // =========================
     // بررسی قوانین رمز عبور
+    // =========================
+
     function updatePasswordRules(password) {
 
         const rules = {
@@ -30,6 +33,7 @@ document.addEventListener("DOMContentLoaded", function () {
         };
 
         Object.keys(rules).forEach(function (rule) {
+
             const element = document.getElementById(rule);
 
             if (element) {
@@ -40,6 +44,55 @@ document.addEventListener("DOMContentLoaded", function () {
 
         return rules;
     }
+
+
+    // =========================
+    // مدیریت وضعیت ورود مشتری
+    // =========================
+
+    function saveLogin(user) {
+
+        localStorage.setItem("floraLoggedIn", "true");
+        localStorage.setItem("floraCurrentUserId", String(user.id));
+
+        // پاک کردن وضعیت قدیمی نشست
+        sessionStorage.removeItem("floraLoggedIn");
+        sessionStorage.removeItem("floraCurrentUserId");
+    }
+
+    function clearLogin() {
+
+        localStorage.removeItem("floraLoggedIn");
+        localStorage.removeItem("floraCurrentUserId");
+
+        sessionStorage.removeItem("floraLoggedIn");
+        sessionStorage.removeItem("floraCurrentUserId");
+    }
+
+
+    // =========================
+    // انتقال ورود قبلی به روش جدید
+    // =========================
+
+    if (
+        sessionStorage.getItem("floraLoggedIn") === "true" &&
+        sessionStorage.getItem("floraCurrentUserId")
+    ) {
+
+        if (!localStorage.getItem("floraLoggedIn")) {
+
+            localStorage.setItem("floraLoggedIn", "true");
+
+            localStorage.setItem(
+                "floraCurrentUserId",
+                sessionStorage.getItem("floraCurrentUserId")
+            );
+        }
+
+        sessionStorage.removeItem("floraLoggedIn");
+        sessionStorage.removeItem("floraCurrentUserId");
+    }
+
 
     // =========================
     // ثبت نام چندکاربره
@@ -52,85 +105,94 @@ document.addEventListener("DOMContentLoaded", function () {
         const passwordInput = document.getElementById("password");
         const confirmPasswordInput = document.getElementById("confirmPassword");
 
-        passwordInput.addEventListener("input", function () {
-            updatePasswordRules(passwordInput.value);
-        });
+        if (passwordInput && confirmPasswordInput) {
 
-        registerForm.addEventListener("submit", function (event) {
+            passwordInput.addEventListener("input", function () {
+                updatePasswordRules(passwordInput.value);
+            });
 
-            event.preventDefault();
+            registerForm.addEventListener("submit", function (event) {
 
-            const firstName = document.getElementById("firstName").value.trim();
-            const lastName = document.getElementById("lastName").value.trim();
-            const email = document.getElementById("email").value.trim().toLowerCase();
-            const phone = document.getElementById("phone").value.trim();
-            const password = passwordInput.value;
-            const confirmPassword = confirmPasswordInput.value;
-            const terms = document.getElementById("acceptTerms");
+                event.preventDefault();
 
-            if (!firstName || !lastName || !email || !phone) {
-                alert("لطفاً تمام اطلاعات را وارد کنید.");
-                return;
-            }
+                const firstName = document.getElementById("firstName").value.trim();
+                const lastName = document.getElementById("lastName").value.trim();
+                const email = document.getElementById("email").value.trim().toLowerCase();
+                const phone = document.getElementById("phone").value.trim();
 
-            const passwordRules = updatePasswordRules(password);
+                const password = passwordInput.value;
+                const confirmPassword = confirmPasswordInput.value;
 
-            const invalidRules = Object.values(passwordRules)
-                .filter(rule => !rule.valid)
-                .map(rule => "• " + rule.message);
+                const terms = document.getElementById("acceptTerms");
 
-            if (invalidRules.length > 0) {
-                alert("رمز عبور شما این شرایط را ندارد:\n\n" + invalidRules.join("\n"));
-                return;
-            }
+                if (!firstName || !lastName || !email || !phone) {
+                    alert("لطفاً تمام اطلاعات را وارد کنید.");
+                    return;
+                }
 
-            if (password !== confirmPassword) {
-                alert("رمز عبور و تکرار آن یکسان نیستند.");
-                return;
-            }
+                const passwordRules = updatePasswordRules(password);
 
-            if (terms && !terms.checked) {
-                alert("لطفاً قوانین سایت را بپذیرید.");
-                return;
-            }
+                const invalidRules = Object.values(passwordRules)
+                    .filter(rule => !rule.valid)
+                    .map(rule => "• " + rule.message);
 
-            if (!/^09[0-9]{9}$/.test(phone)) {
-                alert("شماره موبایل معتبر نیست.");
-                return;
-            }
+                if (invalidRules.length > 0) {
+                    alert(
+                        "رمز عبور شما این شرایط را ندارد:\n\n" +
+                        invalidRules.join("\n")
+                    );
+                    return;
+                }
 
-            const users = FloraStorage.getUsers();
+                if (password !== confirmPassword) {
+                    alert("رمز عبور و تکرار آن یکسان نیستند.");
+                    return;
+                }
 
-            const duplicateUser = users.find(user =>
-                user.email === email ||
-                user.phone === phone
-            );
+                if (terms && !terms.checked) {
+                    alert("لطفاً قوانین سایت را بپذیرید.");
+                    return;
+                }
 
-            if (duplicateUser) {
-                alert("این ایمیل یا شماره موبایل قبلاً ثبت‌نام شده است.");
-                return;
-            }
+                if (!/^09[0-9]{9}$/.test(phone)) {
+                    alert("شماره موبایل معتبر نیست.");
+                    return;
+                }
 
-            const newUser = {
-                firstName,
-                lastName,
-                email,
-                phone,
-                password,
-                birthDate: "",
-                gender: ""
-            };
+                const users = FloraStorage.getUsers();
 
-            FloraStorage.addUser(newUser);
+                const duplicateUser = users.find(user =>
+                    user.email === email ||
+                    user.phone === phone
+                );
 
-            sessionStorage.removeItem("floraLoggedIn");
-            sessionStorage.removeItem("floraCurrentUserId");
+                if (duplicateUser) {
+                    alert("این ایمیل یا شماره موبایل قبلاً ثبت‌نام شده است.");
+                    return;
+                }
 
-            alert("ثبت‌نام با موفقیت انجام شد.");
+                const newUser = {
+                    firstName,
+                    lastName,
+                    email,
+                    phone,
+                    password,
+                    birthDate: "",
+                    gender: ""
+                };
 
-            window.location.href = "login.html";
-        });
+                FloraStorage.addUser(newUser);
+
+                // ثبت نام به معنی ورود خودکار نیست
+                clearLogin();
+
+                alert("ثبت‌نام با موفقیت انجام شد.");
+
+                window.location.href = "login.html";
+            });
+        }
     }
+
 
     // =========================
     // ورود چندکاربره
@@ -144,21 +206,60 @@ document.addEventListener("DOMContentLoaded", function () {
 
             event.preventDefault();
 
-            const identifier = document.getElementById("email")
-                .value.trim().toLowerCase();
+            const identifierInput = document.getElementById("email");
+            const passwordInput = document.getElementById("password");
 
-            const password = document.getElementById("password").value;
+            const identifier = identifierInput.value.trim().toLowerCase();
+            const password = passwordInput.value;
+
+            const messageElement = document.getElementById("loginMessage");
+
+            if (messageElement) {
+                messageElement.textContent = "";
+                messageElement.hidden = true;
+            }
 
             const user = FloraStorage.findUser(identifier);
 
             if (!user || password !== user.password) {
-                alert("ایمیل، شماره موبایل یا رمز عبور اشتباه است.");
+
+                const errorMessage =
+                    "ایمیل، شماره موبایل یا رمز عبور اشتباه است.";
+
+                if (
+                    loginForm.dataset.loginMode === "modal" &&
+                    messageElement
+                ) {
+
+                    messageElement.textContent = errorMessage;
+                    messageElement.hidden = false;
+
+                } else {
+
+                    alert(errorMessage);
+                }
+
                 return;
             }
 
-            sessionStorage.setItem("floraLoggedIn", "true");
-            sessionStorage.setItem("floraCurrentUserId", String(user.id));
+            // ذخیره دائمی ورود مشتری
+            saveLogin(user);
 
+            // ورود موفق از پنجره شناور
+            if (loginForm.dataset.loginMode === "modal") {
+
+                document.dispatchEvent(
+                    new CustomEvent("flora:login-success", {
+                        detail: {
+                            user: user
+                        }
+                    })
+                );
+
+                return;
+            }
+
+            // ورود موفق از صفحه مستقل
             alert("با موفقیت وارد حساب کاربری شدید.");
 
             window.location.href = "profile.html";

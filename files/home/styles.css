@@ -1708,7 +1708,7 @@
 #u43 {
   border-width:0px;
   position:absolute;
-  left:878px;
+  left: 900px;
   top:36px;
   width:109px;
   height:16px;
@@ -1734,7 +1734,7 @@
 #u44_div {
   border-width:0px;
   position:absolute;
-  left:0px;
+  left:900px;
   top:0px;
   width:48px;
   height:16px;
@@ -1754,7 +1754,7 @@
 #u44 {
   border-width:0px;
   position:absolute;
-  left:544px;
+  left:590px;
   top:36px;
   width:48px;
   height:16px;
@@ -1800,7 +1800,7 @@
 #u45 {
   border-width:0px;
   position:absolute;
-  left:314px;
+  left: 270px;
   top:36px;
   width:83px;
   height:25px;
@@ -1822,6 +1822,35 @@
   border-width:0px;
   white-space:nowrap;
   text-transform:none;
+}
+/* لینک ورود کارشناس در هدر */
+#floraExpertEntry {
+    position: absolute;
+    left: 420px;
+    top: 36px;
+    width: 105px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    font-family: 'Vazirmatn', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    color: #526B59;
+    z-index: 100;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+#floraExpertEntry a {
+    display: block;
+    width: 100%;
+    color: #526B59;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+#floraExpertEntry a:hover {
+    color: #bd6b89;
 }
 #u46_div {
   border-width:0px;
@@ -1892,7 +1921,7 @@
 #u47 {
   border-width:0px;
   position:absolute;
-  left:677px;
+  left:  720px;   
   top:36px;
   width:114px;
   height:16px;

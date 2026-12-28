@@ -42,7 +42,6 @@ document.addEventListener("DOMContentLoaded", function () {
         editButton.id = "editSkinProfile";
         editButton.textContent = "ویرایش پاسخ‌ها";
 
-        // قرار گرفتن کنار دکمه ثبت اطلاعات
         saveButton.insertAdjacentElement(
             "beforebegin",
             editButton
@@ -56,7 +55,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // بررسی ورود کاربر
     // =========================
 
-    if (sessionStorage.getItem("floraLoggedIn") !== "true") {
+    if (localStorage.getItem("floraLoggedIn") !== "true") {
 
         alert("برای تکمیل پروفایل پوستی ابتدا وارد حساب خود شوید.");
 
@@ -64,7 +63,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-    const currentUserId = sessionStorage.getItem("floraCurrentUserId");
+    const currentUserId = localStorage.getItem("floraCurrentUserId");
 
     let users = FloraStorage.getUsers();
 
@@ -73,6 +72,9 @@ document.addEventListener("DOMContentLoaded", function () {
     );
 
     if (!currentUser) {
+
+        localStorage.removeItem("floraLoggedIn");
+        localStorage.removeItem("floraCurrentUserId");
 
         sessionStorage.removeItem("floraLoggedIn");
         sessionStorage.removeItem("floraCurrentUserId");
