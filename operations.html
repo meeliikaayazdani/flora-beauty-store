@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Flora | پنل عملیات</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;200;300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: "Vazirmatn", sans-serif;
+      }
+
+      body {
+        margin: 0;
+        background: #f8f6f1;
+        color: #354b3c;
+      }
+
+      header {
+        background: #477b5c;
+        color: white;
+        padding: 22px 7%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: 25px;
+      }
+
+      header span {
+        color: #f8dce5;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 45px auto;
+        padding: 0 20px;
+      }
+
+      .welcome {
+        margin-bottom: 30px;
+      }
+
+      .welcome h2 {
+        color: #477b5c;
+      }
+
+      .welcome p {
+        color: #777;
+        line-height: 2;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 22px;
+      }
+
+      .card {
+        background: white;
+        padding: 25px;
+        border-radius: 16px;
+        border: 1px solid #eadfe2;
+        box-shadow: 0 4px 15px #00000008;
+      }
+
+      .card h3 {
+        color: #477b5c;
+        margin-top: 0;
+      }
+
+      .card p {
+        color: #777;
+        line-height: 1.9;
+        font-size: 14px;
+      }
+
+      .card a {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 11px 20px;
+        background: #f2dce4;
+        color: #477b5c;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: 0.3s;
+      }
+
+      .card a:hover {
+        background: #477b5c;
+        color: white;
+      }
+
+      footer {
+        text-align: center;
+        padding: 25px;
+        color: #888;
+        margin-top: 40px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Flora Beauty Store</h1>
+      <span>پنل مدیریت عملیات</span>
+    </header>
+
+    <main class="container">
+      <section class="welcome">
+        <h2>خوش آمدید 🌸</h2>
+        <p>سامانه مدیریت انبار، حمل‌ونقل و پشتیبانی آنلاین فروشگاه فلورا</p>
+      </section>
+
+      <section class="cards">
+        <div class="card">
+          <h3>مدیریت انبار</h3>
+          <p>
+            آماده‌سازی سفارش، بسته‌بندی، بررسی موجودی کالا و ثبت تحویل سفارش.
+          </p>
+          <a href="warehouse.html">ورود به انبار</a>
+        </div>
+
+        <div class="card">
+          <h3>حمل‌ونقل</h3>
+          <p>دریافت مرسوله و ثبت کد رهگیری سفارش‌های مشتریان.</p>
+          <a href="transport.html">ورود به حمل‌ونقل</a>
+        </div>
+
+        <div class="card">
+          <h3>پشتیبانی آنلاین</h3>
+          <p>
+            مشاهده درخواست‌های مشاوره، پاسخ‌گویی به مشتریان و پیشنهاد محصولات.
+          </p>
+          <a href="support.html">ورود به پشتیبانی</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>© Flora Beauty Store | تمامی حقوق محفوظ است.</footer>
+  </body>
+</html>

@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>پشتیبانی آنلاین | Flora Beauty</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Vazirmatn", sans-serif;
+      }
+
+      body {
+        background: #f8f6f1;
+        color: #39483d;
+        padding: 30px;
+      }
+
+      .container {
+        max-width: 1150px;
+        margin: auto;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 30px;
+      }
+
+      h1 {
+        color: #477b5c;
+        font-size: 27px;
+      }
+
+      .subtitle {
+        color: #888;
+        margin-top: 7px;
+        font-size: 14px;
+      }
+
+      .back-btn {
+        text-decoration: none;
+        background: #477b5c;
+        color: white;
+        padding: 11px 20px;
+        border-radius: 10px;
+        font-size: 14px;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 18px;
+        margin-bottom: 30px;
+      }
+
+      .stat-card {
+        background: white;
+        padding: 22px;
+        border-radius: 15px;
+        border: 1px solid #eee7e2;
+      }
+
+      .stat-card p {
+        color: #888;
+        font-size: 14px;
+        margin-bottom: 12px;
+      }
+
+      .stat-card h2 {
+        color: #477b5c;
+        font-size: 27px;
+      }
+
+      .section {
+        background: white;
+        border-radius: 16px;
+        padding: 25px;
+        margin-bottom: 25px;
+        border: 1px solid #eee7e2;
+      }
+
+      .section h2 {
+        color: #477b5c;
+        font-size: 19px;
+        margin-bottom: 20px;
+      }
+
+      .request-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 18px;
+      }
+
+      .request-card {
+        border: 1px solid #eee7e2;
+        border-radius: 13px;
+        padding: 18px;
+        background: #fffdfc;
+      }
+
+      .request-card h3 {
+        color: #477b5c;
+        font-size: 16px;
+        margin-bottom: 12px;
+      }
+
+      .request-card p {
+        font-size: 13px;
+        line-height: 2;
+        color: #666;
+      }
+
+      .status {
+        display: inline-block;
+        padding: 6px 11px;
+        border-radius: 20px;
+        font-size: 12px;
+        background: #f2dce4;
+        color: #80566a;
+        margin-top: 12px;
+      }
+
+      .status.answered {
+        background: #e0eee4;
+        color: #477b5c;
+      }
+
+      .status.referred {
+        background: #fff0d9;
+        color: #966c28;
+      }
+
+      button {
+        border: none;
+        cursor: pointer;
+        border-radius: 8px;
+        padding: 9px 13px;
+        background: #477b5c;
+        color: white;
+        font-size: 12px;
+        margin-top: 12px;
+      }
+
+      button:hover {
+        opacity: 0.85;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-bottom: 18px;
+      }
+
+      .form-group label {
+        display: block;
+        font-size: 13px;
+        margin-bottom: 8px;
+        color: #555;
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 9px;
+        outline: none;
+        background: white;
+        font-size: 13px;
+      }
+
+      .form-group textarea {
+        min-height: 110px;
+        resize: vertical;
+      }
+
+      .form-group.full {
+        grid-column: 1 / -1;
+      }
+
+      .details {
+        background: #f8f6f1;
+        padding: 13px;
+        border-radius: 9px;
+        margin-top: 12px;
+        font-size: 13px;
+        line-height: 2;
+      }
+
+      @media (max-width: 600px) {
+        body {
+          padding: 15px;
+        }
+
+        header {
+          align-items: flex-start;
+        }
+
+        h1 {
+          font-size: 22px;
+        }
+
+        .section {
+          padding: 16px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <div>
+          <h1>پشتیبانی آنلاین</h1>
+          <p class="subtitle">مدیریت درخواست‌های مشاوره مشتریان Flora Beauty</p>
+        </div>
+
+        <a href="operations.html" class="back-btn">بازگشت به داشبورد</a>
+      </header>
+
+      <div class="stats">
+        <div class="stat-card">
+          <p>کل درخواست‌ها</p>
+          <h2 id="totalCount">3</h2>
+        </div>
+
+        <div class="stat-card">
+          <p>در انتظار پاسخ</p>
+          <h2 id="pendingCount">3</h2>
+        </div>
+
+        <div class="stat-card">
+          <p>پاسخ داده شده</p>
+          <h2 id="answeredCount">0</h2>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>درخواست‌های مشاوره مشتریان</h2>
+
+        <div class="request-list" id="requestList">
+          <div class="request-card" data-id="CS-1001">
+            <h3>درخواست شماره CS-1001</h3>
+            <p><strong>نام مشتری:</strong> سارا احمدی</p>
+            <p><strong>نوع پوست:</strong> مختلط</p>
+            <p><strong>موضوع درخواست:</strong> انتخاب ضد آفتاب مناسب</p>
+            <p>
+              <strong>توضیحات:</strong> مشتری درباره انتخاب ضد آفتاب مناسب برای
+              پوست خود سؤال دارد.
+            </p>
+
+            <div class="details">
+              <strong>محصول پیشنهادی:</strong> ضد آفتاب ISDIN
+            </div>
+
+            <span class="status">در انتظار پاسخ</span>
+            <br />
+            <button onclick="selectRequest('CS-1001')">پاسخ به درخواست</button>
+          </div>
+
+          <div class="request-card" data-id="CS-1002">
+            <h3>درخواست شماره CS-1002</h3>
+            <p><strong>نام مشتری:</strong> نگار محمدی</p>
+            <p><strong>نوع پوست:</strong> خشک</p>
+            <p><strong>موضوع درخواست:</strong> انتخاب کانسیلر</p>
+            <p>
+              <strong>توضیحات:</strong> مشتری برای انتخاب کانسیلر مناسب درخواست
+              راهنمایی دارد.
+            </p>
+
+            <div class="details">
+              <strong>محصول پیشنهادی:</strong> کانسیلر Tarte
+            </div>
+
+            <span class="status">در انتظار پاسخ</span>
+            <br />
+            <button onclick="selectRequest('CS-1002')">پاسخ به درخواست</button>
+          </div>
+
+          <div class="request-card" data-id="CS-1003">
+            <h3>درخواست شماره CS-1003</h3>
+            <p><strong>نام مشتری:</strong> مریم رضایی</p>
+            <p><strong>نوع پوست:</strong> چرب</p>
+            <p><strong>موضوع درخواست:</strong> انتخاب تونر</p>
+            <p>
+              <strong>توضیحات:</strong> مشتری درباره انتخاب تونر مناسب برای
+              روتین پوستی خود سؤال دارد.
+            </p>
+
+            <div class="details">
+              <strong>محصول پیشنهادی:</strong> تونر Anua
+            </div>
+
+            <span class="status">در انتظار پاسخ</span>
+            <br />
+            <button onclick="selectRequest('CS-1003')">پاسخ به درخواست</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="responseSection">
+        <h2>ثبت پاسخ یا ارجاع درخواست</h2>
+
+        <form id="supportForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="requestId">شماره درخواست</label>
+              <select id="requestId" required>
+                <option value="">انتخاب درخواست</option>
+                <option value="CS-1001">CS-1001</option>
+                <option value="CS-1002">CS-1002</option>
+                <option value="CS-1003">CS-1003</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="actionType">نوع عملیات</label>
+              <select id="actionType" required>
+                <option value="">انتخاب عملیات</option>
+                <option value="answered">ثبت پاسخ</option>
+                <option value="referred">ارجاع به کارشناس</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label for="responseText">متن پاسخ یا توضیحات ارجاع</label>
+              <textarea
+                id="responseText"
+                placeholder="متن پاسخ مشتری یا دلیل ارجاع درخواست را وارد کنید..."
+                required
+              ></textarea>
+            </div>
+          </div>
+
+          <button type="submit">ثبت اطلاعات</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      function selectRequest(id) {
+        document.getElementById("requestId").value = id;
+
+        document.getElementById("responseSection").scrollIntoView({
+          behavior: "smooth",
+        });
+      }
+
+      function updateStats() {
+        const cards = document.querySelectorAll(".request-card");
+        let answered = 0;
+        let pending = 0;
+
+        cards.forEach((card) => {
+          const status = card.querySelector(".status");
+
+          if (status.classList.contains("answered")) {
+            answered++;
+          } else {
+            pending++;
+          }
+        });
+
+        document.getElementById("totalCount").textContent = cards.length;
+        document.getElementById("pendingCount").textContent = pending;
+        document.getElementById("answeredCount").textContent = answered;
+      }
+
+      document
+        .getElementById("supportForm")
+        .addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          const id = document.getElementById("requestId").value;
+          const action = document.getElementById("actionType").value;
+          const response = document.getElementById("responseText").value.trim();
+
+          if (!response) {
+            alert("لطفاً متن پاسخ یا توضیحات ارجاع را وارد کنید.");
+            return;
+          }
+
+          const card = document.querySelector(
+            '.request-card[data-id="' + id + '"]',
+          );
+
+          if (!card) return;
+
+          const status = card.querySelector(".status");
+          const button = card.querySelector("button");
+          const details = card.querySelector(".details");
+
+          if (action === "answered") {
+            status.textContent = "پاسخ داده شد";
+            status.className = "status answered";
+            button.textContent = "مشاهده پاسخ";
+          } else {
+            status.textContent = "ارجاع به کارشناس";
+            status.className = "status referred";
+            button.textContent = "مشاهده توضیحات ارجاع";
+          }
+
+          details.textContent = response;
+
+          button.onclick = function () {
+            alert(details.textContent);
+          };
+
+          alert("اطلاعات درخواست با موفقیت ثبت شد.");
+
+          updateStats();
+          this.reset();
+        });
+
+      updateStats();
+    </script>
+  </body>
+</html>

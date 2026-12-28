@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flora | مدیریت انبار</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;200;300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: "Vazirmatn", sans-serif;
+      }
+
+      body {
+        margin: 0;
+        background: #f8f6f1;
+        color: #354b3c;
+      }
+
+      header {
+        background: #477b5c;
+        color: white;
+        padding: 22px 7%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: 24px;
+      }
+
+      header a {
+        color: white;
+        text-decoration: none;
+        background: #629374;
+        padding: 10px 18px;
+        border-radius: 8px;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+
+      h2 {
+        color: #477b5c;
+      }
+
+      .description {
+        color: #777;
+        line-height: 2;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 18px;
+        margin: 30px 0;
+      }
+
+      .stat-card {
+        background: white;
+        padding: 22px;
+        border-radius: 14px;
+        border: 1px solid #eadfe2;
+      }
+
+      .stat-card h3 {
+        color: #477b5c;
+        font-size: 15px;
+      }
+
+      .stat-card p {
+        font-size: 26px;
+        font-weight: bold;
+        margin-bottom: 0;
+      }
+
+      .panel {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        margin-top: 25px;
+        border: 1px solid #eadfe2;
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 550px;
+      }
+
+      th,
+      td {
+        padding: 15px;
+        text-align: center;
+        border-bottom: 1px solid #eee;
+      }
+
+      th {
+        color: #477b5c;
+        background: #f7f4ef;
+      }
+
+      .status {
+        background: #f7e4eb;
+        color: #a44f70;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+      }
+
+      button {
+        border: none;
+        background: #477b5c;
+        color: white;
+        padding: 9px 15px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #355f45;
+      }
+
+      button:disabled {
+        background: #aaa;
+        cursor: default;
+      }
+
+      footer {
+        text-align: center;
+        color: #888;
+        padding: 25px;
+        margin-top: 30px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Flora Beauty Store</h1>
+      <a href="operations.html">بازگشت به پنل عملیات</a>
+    </header>
+
+    <main class="container">
+      <h2>مدیریت انبار 🌿</h2>
+      <p class="description">
+        مدیریت سفارش‌ها، بررسی موجودی محصولات و آماده‌سازی مرسوله‌ها
+      </p>
+
+      <section class="stats">
+        <div class="stat-card">
+          <h3>سفارش‌های جدید</h3>
+          <p>۱۲</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>در حال بسته‌بندی</h3>
+          <p>۵</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>آماده ارسال</h3>
+          <p>۸</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3>لیست سفارش‌ها</h3>
+
+        <table>
+          <thead>
+            <tr>
+              <th>شماره سفارش</th>
+              <th>نام مشتری</th>
+              <th>محصول</th>
+              <th>وضعیت</th>
+              <th>عملیات</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>FL-1001</td>
+              <td>سارا احمدی</td>
+              <td>ضد آفتاب ISDIN</td>
+              <td><span class="status">جدید</span></td>
+              <td>
+                <button onclick="updateOrder(this)">شروع بسته‌بندی</button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>FL-1002</td>
+              <td>نگار محمدی</td>
+              <td>کانسیلر Tarte </td>
+              <td><span class="status">در حال بسته‌بندی</span></td>
+              <td>
+                <button onclick="updateOrder(this)">ثبت آماده ارسال</button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>FL-1003</td>
+              <td>مریم رضایی</td>
+              <td>تونر Anua </td>
+              <td><span class="status">جدید</span></td>
+              <td>
+                <button onclick="updateOrder(this)">شروع بسته‌بندی</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel">
+        <h3>موجودی محصولات</h3>
+
+        <table>
+          <thead>
+            <tr>
+              <th>نام محصول</th>
+              <th>موجودی</th>
+              <th>وضعیت موجودی</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>ضد آفتاب ISDIN</td>
+              <td>۲۵</td>
+              <td>موجود</td>
+            </tr>
+
+            <tr>
+              <td>کانسیلر Tarte</td>
+              <td>۸</td>
+              <td>موجودی محدود</td>
+            </tr>
+
+            <tr>
+              <td>تونر Anua</td>
+              <td>۳۲</td>
+              <td>موجود</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer>© Flora Beauty Store | تمامی حقوق محفوظ است.</footer>
+
+    <script>
+      function updateOrder(button) {
+        const row = button.closest("tr");
+        const status = row.querySelector(".status");
+
+        if (status.textContent === "جدید") {
+          status.textContent = "در حال بسته‌بندی";
+          button.textContent = "ثبت آماده ارسال";
+          alert("سفارش وارد مرحله بسته‌بندی شد.");
+        } else if (status.textContent === "در حال بسته‌بندی") {
+          status.textContent = "آماده ارسال";
+          button.textContent = "تکمیل شد";
+          button.disabled = true;
+          alert("سفارش برای تحویل به شرکت حمل‌ونقل آماده است.");
+        }
+      }
+    </script>
+  </body>
+</html>
