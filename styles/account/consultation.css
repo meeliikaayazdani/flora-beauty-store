@@ -1,0 +1,298 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+/* =========================
+   تنظیمات عمومی
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 35px 18px;
+
+    font-family: 'Vazirmatn', sans-serif;
+    direction: rtl;
+    color: #344B3C;
+
+    background:
+        radial-gradient(circle at 8% 12%, rgba(233,169,185,.3), transparent 35%),
+        radial-gradient(circle at 92% 85%, rgba(113,134,107,.22), transparent 35%),
+        linear-gradient(135deg, #F9E5E9, #F7F5F0, #DCE6D8);
+}
+
+/* =========================
+   هدر
+========================= */
+
+header {
+    max-width: 750px;
+    margin: 0 auto 28px;
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 12px;
+    color: #344B3C;
+    font-size: 29px;
+    font-weight: 800;
+}
+
+header p {
+    color: #71866B;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* =========================
+   محدوده اصلی
+========================= */
+
+main {
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+/* =========================
+   کارت فرم مشاوره
+========================= */
+
+main > section {
+    padding: 38px;
+
+    background: rgba(255,255,255,.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 25px;
+
+    box-shadow:
+        0 15px 45px rgba(52,75,60,.09),
+        0 4px 12px rgba(200,95,130,.05);
+}
+
+main > section h2 {
+    position: relative;
+    padding-bottom: 17px;
+    margin-bottom: 28px;
+
+    color: #C85F82;
+    font-size: 21px;
+    font-weight: 800;
+
+    border-bottom: 1px solid #F0E5E8;
+}
+
+main > section h2::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: 0;
+
+    width: 75px;
+    height: 3px;
+    border-radius: 5px;
+
+    background: #C85F82;
+}
+
+/* =========================
+   فرم
+========================= */
+
+#consultationForm {
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+}
+
+#consultationForm > div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+#consultationForm label {
+    color: #344B3C;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* ورودی‌ها و انتخاب‌ها */
+
+#consultationForm input,
+#consultationForm select,
+#consultationForm textarea {
+    width: 100%;
+    padding: 12px 15px;
+
+    border: 1px solid #E8DDE0;
+    border-radius: 12px;
+
+    background: rgba(255,255,255,.9);
+    color: #344B3C;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+    transition: .25s ease;
+}
+
+#consultationForm input,
+#consultationForm select {
+    min-height: 49px;
+}
+
+#consultationForm textarea {
+    min-height: 145px;
+    line-height: 2;
+    resize: vertical;
+}
+
+#consultationForm input::placeholder,
+#consultationForm textarea::placeholder {
+    color: #A5AAA3;
+    font-size: 12px;
+}
+
+#consultationForm input:focus,
+#consultationForm select:focus,
+#consultationForm textarea:focus {
+    background: #FFFFFF;
+    border-color: #C85F82;
+
+    box-shadow: 0 0 0 4px rgba(200,95,130,.10);
+}
+
+/* =========================
+   دکمه ارسال
+========================= */
+
+#consultationForm button {
+    width: 100%;
+    min-height: 51px;
+    margin-top: 8px;
+
+    border: none;
+    border-radius: 13px;
+
+    background: linear-gradient(135deg, #C85F82, #E9A9B9);
+    color: #FFFFFF;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: 0 8px 20px rgba(200,95,130,.20);
+    transition: .25s ease;
+}
+
+#consultationForm button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(200,95,130,.28);
+}
+
+#consultationForm button:active {
+    transform: translateY(0);
+}
+
+/* =========================
+   لینک‌های حساب کاربری
+========================= */
+
+main > nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+
+    margin-top: 22px;
+    padding: 18px;
+
+    background: rgba(255,255,255,.65);
+    border: 1px solid rgba(255,255,255,.85);
+    border-radius: 15px;
+
+    color: #B8BDB6;
+    font-size: 12px;
+}
+
+main > nav a {
+    color: #71866B;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+main > nav a:hover {
+    color: #C85F82;
+}
+
+/* =========================
+   فوتر
+========================= */
+
+footer {
+    margin-top: 27px;
+    text-align: center;
+
+    color: #71866B;
+    font-size: 11px;
+}
+
+/* =========================
+   موبایل
+========================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 25px 13px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    header p {
+        font-size: 12px;
+    }
+
+    main > section {
+        padding: 25px 18px;
+        border-radius: 19px;
+    }
+
+    main > section h2 {
+        font-size: 18px;
+    }
+
+    #consultationForm {
+        gap: 17px;
+    }
+
+    #consultationForm input,
+    #consultationForm select {
+        min-height: 46px;
+    }
+
+    #consultationForm textarea {
+        min-height: 125px;
+    }
+
+    #consultationForm button {
+        min-height: 48px;
+        font-size: 13px;
+    }
+}

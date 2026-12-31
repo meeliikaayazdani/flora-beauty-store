@@ -1,0 +1,299 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+/* ==============================
+   General
+============================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    direction: rtl;
+    font-family: "Vazirmatn", Tahoma, sans-serif;
+    color: #344B3C;
+
+    background:
+        radial-gradient(circle at top right, #F9E5E9, transparent 38%),
+        radial-gradient(circle at bottom left, #DCE6D8, transparent 40%),
+        #F8F8F3;
+}
+
+/* ==============================
+   Main Container
+============================== */
+
+.management-request-container {
+    width: min(900px, 92%);
+    margin: 0 auto;
+    padding: 50px 0;
+}
+
+/* ==============================
+   Header
+============================== */
+
+.management-request-container > header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.management-request-container > header h1 {
+    margin: 0 0 14px;
+    color: #344B3C;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.management-request-container > header h1::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    margin: 15px auto 0;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #71866B, #C85F82);
+}
+
+.management-request-container > header p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #829080;
+    font-size: 13px;
+    line-height: 2.2;
+}
+
+/* ==============================
+   Sections
+============================== */
+
+.management-request-container > section {
+    padding: 27px;
+    margin-bottom: 25px;
+
+    border: 1px solid rgba(113, 134, 107, 0.14);
+    border-radius: 22px;
+
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 10px 30px rgba(52, 75, 60, 0.06);
+}
+
+.management-request-container > section h2 {
+    margin: 0 0 22px;
+    padding-bottom: 14px;
+
+    border-bottom: 1px solid #EDF0EA;
+
+    color: #344B3C;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+/* ==============================
+   Consultation Information
+============================== */
+
+#consultationInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#consultationInfo p {
+    margin: 0;
+    padding: 12px 15px;
+
+    border-radius: 12px;
+    background: #F7F9F5;
+
+    color: #788477;
+    font-size: 13px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+#consultationInfo strong {
+    color: #526B55;
+}
+
+/* ==============================
+   Form
+============================== */
+
+#managementRequestForm {
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+}
+
+#managementRequestForm > div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+#managementRequestForm label {
+    color: #526B55;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* ==============================
+   Select
+============================== */
+
+#managementRequestForm select {
+    width: 100%;
+    min-height: 49px;
+    padding: 10px 14px;
+
+    border: 1px solid #DDE6D8;
+    border-radius: 13px;
+
+    outline: none;
+    background: #FAFCF8;
+    color: #344B3C;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+#managementRequestForm select:focus {
+    border-color: #71866B;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 4px rgba(113, 134, 107, 0.1);
+}
+
+/* ==============================
+   Textarea
+============================== */
+
+#managementRequestForm textarea {
+    width: 100%;
+    min-height: 115px;
+    resize: vertical;
+
+    padding: 14px 16px;
+
+    border: 1px solid #DDE6D8;
+    border-radius: 14px;
+
+    outline: none;
+    background: #FAFCF8;
+    color: #344B3C;
+
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 2;
+
+    transition: 0.25s ease;
+}
+
+#managementRequestForm textarea::placeholder {
+    color: #A2ACA0;
+}
+
+#managementRequestForm textarea:focus {
+    border-color: #71866B;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 4px rgba(113, 134, 107, 0.1);
+}
+
+/* ==============================
+   Buttons
+============================== */
+
+#managementRequestForm button[type="submit"] {
+    width: 100%;
+    min-height: 50px;
+    margin-top: 5px;
+
+    border: none;
+    border-radius: 14px;
+
+    background: linear-gradient(135deg, #71866B, #526B55);
+    color: #FFFFFF;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+#managementRequestForm button[type="submit"]:hover {
+    background: linear-gradient(135deg, #526B55, #344B3C);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(82, 107, 85, 0.2);
+}
+
+/* ==============================
+   Back Link
+============================== */
+
+#managementRequestForm a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 45px;
+    padding: 10px 20px;
+
+    border: 1px solid #E9A9B9;
+    border-radius: 13px;
+
+    background: #F9E5E9;
+    color: #A94F70;
+
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: 0.25s ease;
+}
+
+#managementRequestForm a:hover {
+    background: #E9A9B9;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+/* ==============================
+   Responsive
+============================== */
+
+@media (max-width: 650px) {
+
+    .management-request-container {
+        width: 93%;
+        padding: 30px 0;
+    }
+
+    .management-request-container > header h1 {
+        font-size: 22px;
+    }
+
+    .management-request-container > section {
+        padding: 19px;
+        border-radius: 17px;
+    }
+
+    .management-request-container > section h2 {
+        font-size: 16px;
+    }
+
+    #consultationInfo p {
+        font-size: 12px;
+    }
+
+    #managementRequestForm textarea {
+        min-height: 105px;
+    }
+}

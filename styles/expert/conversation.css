@@ -1,0 +1,433 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+/* ==============================
+   General
+============================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    direction: rtl;
+    font-family: "Vazirmatn", Tahoma, sans-serif;
+    color: #344B3C;
+
+    background:
+        radial-gradient(circle at top right, #F9E5E9, transparent 38%),
+        radial-gradient(circle at bottom left, #DCE6D8, transparent 40%),
+        #F8F8F3;
+}
+
+.conversation-container {
+    width: min(900px, 92%);
+    margin: 0 auto;
+    padding: 55px 0;
+}
+
+/* ==============================
+   Header
+============================== */
+
+.page-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.page-header h1 {
+    margin: 0 0 14px;
+    color: #344B3C;
+    font-size: 29px;
+    font-weight: 800;
+}
+
+.page-header h1::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    margin: 15px auto 0;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #71866B, #C85F82);
+}
+
+.page-header p {
+    margin: 0;
+    color: #829080;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* ==============================
+   Consultation Details
+============================== */
+
+#conversationDetails {
+    padding: 22px 26px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(113, 134, 107, 0.15);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 10px 28px rgba(52, 75, 60, 0.06);
+}
+
+#conversationDetails p {
+    margin: 8px 0;
+    color: #788477;
+    font-size: 13px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+#conversationDetails strong {
+    color: #526B55;
+}
+
+/* ==============================
+   Conversation Card
+============================== */
+
+.conversation-section {
+    display: flex;
+    flex-direction: column;
+    padding: 28px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(113, 134, 107, 0.13);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 10px 30px rgba(52, 75, 60, 0.06);
+}
+
+.conversation-section > h2 {
+    margin: 0 0 24px;
+    color: #344B3C;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+/* ==============================
+   Messages List
+============================== */
+
+#messagesList {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 8px 0 20px;
+}
+
+#messagesList > p {
+    padding: 25px;
+    margin: 0;
+    border-radius: 14px;
+    background: #F5F8F1;
+    color: #71866B;
+    text-align: center;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* ==============================
+   Message Bubbles
+============================== */
+
+.message-item {
+    width: fit-content;
+    max-width: 78%;
+    min-width: 220px;
+    padding: 17px 20px;
+    border-radius: 18px;
+    animation: messageAppear 0.3s ease;
+}
+
+@keyframes messageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.customer-message {
+    align-self: flex-start;
+    background: #F9E8ED;
+    border: 1px solid #F1D8E0;
+    border-bottom-right-radius: 5px;
+}
+
+.expert-message {
+    align-self: flex-end;
+    background: #EEF4EA;
+    border: 1px solid #DFE9D9;
+    border-bottom-left-radius: 5px;
+}
+
+.message-item h3 {
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.customer-message h3 {
+    color: #B65373;
+}
+
+.expert-message h3 {
+    color: #526F51;
+}
+
+.message-item p {
+    margin: 0 0 12px;
+    color: #566458;
+    font-size: 13px;
+    line-height: 2.1;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.message-item small {
+    display: block;
+    color: #899389;
+    font-size: 10px;
+    text-align: left;
+}
+
+/* ==============================
+   Send Message Section
+============================== */
+
+#sendMessageSection {
+    padding: 25px 0 0;
+    margin-top: 10px;
+    border: none;
+    border-top: 1px solid #EDF0EA;
+    background: transparent;
+}
+
+#sendMessageSection h2 {
+    margin: 0 0 17px;
+    color: #344B3C;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+/* ==============================
+   Chat Input
+============================== */
+
+#messageForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.chat-input-wrapper {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 12px;
+
+    border: 1.5px solid #DFE7DA;
+    border-radius: 22px;
+    background: #FAFCF9;
+
+    transition: all 0.25s ease;
+}
+
+.chat-input-wrapper:focus-within {
+    border-color: #71866B;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 4px rgba(113, 134, 107, 0.09);
+}
+
+#messageInput {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    min-height: 45px;
+    max-height: 160px;
+
+    resize: vertical;
+    padding: 11px 8px;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    color: #344B3C;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+#messageInput:focus {
+    border: none;
+    box-shadow: none;
+}
+
+#messageInput::placeholder {
+    color: #A2ACA0;
+}
+
+/* ==============================
+   Circular Send Button
+============================== */
+
+#messageForm #sendMessageButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 46px;
+    width: 46px;
+    min-width: 46px;
+    max-width: 46px;
+    height: 46px;
+    min-height: 46px;
+
+    padding: 0;
+    margin: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #71866B;
+    color: #FFFFFF;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+#messageForm #sendMessageButton svg {
+    display: block;
+    width: 21px;
+    height: 21px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#messageForm #sendMessageButton:disabled {
+    background: #E4E9E1;
+    color: #A7B0A3;
+    cursor: not-allowed;
+}
+
+#messageForm #sendMessageButton:not(:disabled):hover {
+    background: #526B55;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(82, 107, 85, 0.2);
+}
+
+/* ==============================
+   Chat Hint
+============================== */
+
+.chat-hint {
+    margin: 3px 8px 0;
+    color: #9AA397;
+    font-size: 11px;
+}
+
+/* ==============================
+   Footer
+============================== */
+
+.conversation-container footer {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.conversation-container footer a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 24px;
+
+    border: 1px solid #71866B;
+    border-radius: 13px;
+
+    background: rgba(255, 255, 255, 0.85);
+    color: #526B55;
+
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: 0.25s ease;
+}
+
+.conversation-container footer a:hover {
+    background: #71866B;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* ==============================
+   Responsive
+============================== */
+
+@media (max-width: 650px) {
+
+    .conversation-container {
+        width: 93%;
+        padding: 35px 0;
+    }
+
+    .page-header h1 {
+        font-size: 23px;
+    }
+
+    .conversation-section {
+        padding: 20px;
+    }
+
+    #conversationDetails {
+        padding: 18px;
+    }
+
+    .message-item {
+        max-width: 92%;
+        min-width: 0;
+    }
+
+    .conversation-section > h2,
+    #sendMessageSection h2 {
+        font-size: 17px;
+    }
+
+    #sendMessageSection {
+        padding-top: 17px;
+    }
+
+    .chat-input-wrapper {
+        gap: 7px;
+        padding: 8px;
+    }
+
+    #messageForm #sendMessageButton {
+        flex-basis: 43px;
+        width: 43px;
+        min-width: 43px;
+        max-width: 43px;
+        height: 43px;
+        min-height: 43px;
+    }
+
+    .conversation-container footer a {
+        width: 100%;
+    }
+}

@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود کارشناس | فلورا</title>
+    <link rel="stylesheet" href="../../styles/expert/login.css">
+</head>
+<body>
+
+    <main>
+        <h1>ورود کارشناس فلورا</h1>
+
+        <p>برای ورود به پنل کارشناسی، اطلاعات خود را وارد کنید.</p>
+
+        <form id="expertLoginForm">
+
+            <div>
+                <label for="expertUsername">نام کاربری:</label>
+                <input
+                    type="text"
+                    id="expertUsername"
+                    required
+                    autocomplete="username"
+                >
+            </div>
+
+            <div>
+                <label for="expertPassword">رمز عبور:</label>
+                <input
+                    type="password"
+                    id="expertPassword"
+                    required
+                    autocomplete="current-password"
+                >
+            </div>
+
+            <button type="submit">ورود به پنل کارشناس</button>
+
+            <p id="loginError"></p>
+
+        </form>
+    </main>
+
+    <script type="module" src="../../js/expert/login.js"></script>
+
+</body>
+</html>
+<!-- نام کاربری
+flora_expert
+
+رمز عبور
+Flora@123 -->

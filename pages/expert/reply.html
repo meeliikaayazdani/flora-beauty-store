@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پاسخ‌گویی به درخواست مشاوره | فلورا</title>
+
+    <link rel="stylesheet" href="../../styles/expert/reply.css">
+</head>
+
+<body>
+
+    <main class="expert-container">
+
+        <header class="expert-header">
+            <h1>پاسخ‌گویی به درخواست مشاوره</h1>
+            <p>درخواست مشتری را بررسی کنید و راهنمایی تخصصی خود را ثبت کنید.</p>
+        </header>
+
+        <!-- اطلاعات درخواست مشتری -->
+        <section class="expert-card">
+            <h2>۱. اطلاعات درخواست مشتری</h2>
+
+            <div id="requestSummary">
+                <p>در حال دریافت اطلاعات درخواست...</p>
+            </div>
+        </section>
+
+        <!-- فرم پاسخ‌گویی کارشناس -->
+        <section class="expert-card">
+
+            <h2>۲. ارزیابی تخصصی کارشناس</h2>
+
+            <form id="expertReplyForm">
+
+                <div class="form-group">
+                    <label for="assessment">نتیجه ارزیابی پوست مشتری</label>
+
+                    <select id="assessment" name="assessment" required>
+                        <option value="">نتیجه ارزیابی را انتخاب کنید</option>
+                        <option value="مناسب برای مراقبت معمول">مناسب برای مراقبت معمول</option>
+                        <option value="نیازمند مراقبت ویژه">نیازمند مراقبت ویژه</option>
+                        <option value="نیاز به بررسی بیشتر">نیاز به بررسی بیشتر</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="priority">اولویت رسیدگی به درخواست</label>
+
+                    <select id="priority" name="priority" required>
+                        <option value="">اولویت را انتخاب کنید</option>
+                        <option value="عادی">عادی</option>
+                        <option value="فوری">فوری</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="expertOpinion">نظر و ارزیابی تخصصی کارشناس</label>
+
+                    <textarea
+                        id="expertOpinion"
+                        name="expertOpinion"
+                        rows="5"
+                        placeholder="تحلیل وضعیت پوست، مشکلات مشتری و نتیجه بررسی خود را بنویسید..."
+                        required
+                    ></textarea>
+                </div>
+
+                <hr>
+
+                <!-- پیشنهاد محصولات فروشگاه -->
+                <h2>۳. پیشنهاد محصولات مناسب مشتری</h2>
+
+                <p class="section-description">
+                    محصولات مناسب برای مراقبت از پوست مشتری را از فروشگاه انتخاب کنید.
+                </p>
+
+                <div class="form-group">
+                    <label for="productSearch">جستجوی محصولات</label>
+
+                    <input
+                        type="text"
+                        id="productSearch"
+                        placeholder="نام محصول را وارد کنید..."
+                    >
+                </div>
+
+                <div id="productCatalog" class="product-catalog">
+                    <p>در حال بارگذاری محصولات...</p>
+                </div>
+
+                <div class="form-group">
+                    <label>محصولات انتخاب‌شده</label>
+
+                    <div id="selectedProducts" class="selected-products">
+                        <p>هنوز محصولی انتخاب نشده است.</p>
+                    </div>
+                </div>
+
+                <hr>
+
+                <!-- پاسخ نهایی به مشتری -->
+                <h2>۴. پاسخ نهایی به مشتری</h2>
+
+                <div class="form-group">
+                    <label for="expertResponse">
+                        متن پاسخ و توصیه‌های مراقبتی
+                    </label>
+
+                    <textarea
+                        id="expertResponse"
+                        name="expertResponse"
+                        rows="7"
+                        placeholder="پاسخ قابل‌فهم و توصیه‌های مراقبتی خود را برای مشتری بنویسید..."
+                        required
+                    ></textarea>
+                </div>
+
+                <!-- دکمه‌های عملیات -->
+                <div class="form-actions">
+
+                    <button type="submit" id="submitReply">
+                        ثبت پاسخ و ارسال به مشتری
+                    </button>
+
+                    <a href="dashboard.html" class="back-link">
+                        بازگشت به داشبورد کارشناس
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer class="expert-footer">
+        <p>تمام حقوق این سایت متعلق به فلورا است.</p>
+    </footer>
+
+    <script type="module" src="../../js/expert/reply.js"></script>
+
+</body>
+</html>

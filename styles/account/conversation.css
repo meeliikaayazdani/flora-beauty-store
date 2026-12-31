@@ -1,0 +1,579 @@
+
+/* =====================================
+   Flora - Conversation Page
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    direction: rtl;
+    font-family: "Vazirmatn", Tahoma, sans-serif;
+    color: #344B3C;
+    background:
+        radial-gradient(circle at top right, #F9E5E9, transparent 38%),
+        radial-gradient(circle at bottom left, #DCE6D8, transparent 40%),
+        #F8F8F3;
+}
+
+/* Main container */
+
+.conversation-container {
+    width: min(900px, 92%);
+    margin: 0 auto;
+    padding: 55px 0;
+}
+
+/* Header */
+
+.conversation-container > header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.conversation-container > header h1 {
+    margin: 0 0 14px;
+    color: #344B3C;
+    font-size: 29px;
+    font-weight: 800;
+}
+
+.conversation-container > header h1::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    margin: 15px auto 0;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #71866B, #C85F82);
+}
+
+.conversation-container > header p {
+    margin: 0;
+    color: #829080;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* Consultation details */
+
+#conversationDetails {
+    padding: 22px 26px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(113, 134, 107, 0.15);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 10px 28px rgba(52, 75, 60, 0.06);
+}
+
+#conversationDetails p {
+    margin: 8px 0;
+    color: #788477;
+    font-size: 13px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+#conversationDetails strong {
+    color: #526B55;
+}
+
+/* Conversation section */
+
+.conversation-section {
+    padding: 28px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(113, 134, 107, 0.13);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 10px 30px rgba(52, 75, 60, 0.06);
+}
+
+.conversation-section h2,
+#sendMessageSection h2 {
+    margin: 0 0 24px;
+    color: #344B3C;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+/* Messages list */
+
+#messagesList {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 8px 0;
+}
+
+#messagesList > p {
+    padding: 25px;
+    margin: 0;
+    border-radius: 14px;
+    background: #F5F8F1;
+    color: #71866B;
+    text-align: center;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* Message bubbles */
+
+.message-item {
+    width: fit-content;
+    max-width: 78%;
+    min-width: 220px;
+    padding: 17px 20px;
+    border-radius: 18px;
+    animation: messageAppear 0.3s ease;
+}
+
+@keyframes messageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Customer message */
+
+.customer-message {
+    align-self: flex-start;
+    background: #F9E8ED;
+    border: 1px solid #F1D8E0;
+    border-bottom-right-radius: 5px;
+}
+
+/* Expert message */
+
+.expert-message {
+    align-self: flex-end;
+    background: #EEF4EA;
+    border: 1px solid #DFE9D9;
+    border-bottom-left-radius: 5px;
+}
+
+/* Message title */
+
+.message-item h3 {
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.customer-message h3 {
+    color: #B65373;
+}
+
+.expert-message h3 {
+    color: #526F51;
+}
+
+/* Message text */
+
+.message-item p {
+    margin: 0 0 12px;
+    color: #566458;
+    font-size: 13px;
+    line-height: 2.1;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+/* Message date */
+
+.message-item small {
+    display: block;
+    color: #899389;
+    font-size: 10px;
+    text-align: left;
+}
+
+/* Send message section */
+
+#sendMessageSection {
+    padding: 28px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(113, 134, 107, 0.15);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 10px 30px rgba(52, 75, 60, 0.06);
+}
+
+#messageForm {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+#messageForm label {
+    color: #526B55;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#messageInput {
+    width: 100%;
+    min-height: 125px;
+    resize: vertical;
+    padding: 16px;
+    border: 1px solid #DDE6D8;
+    border-radius: 14px;
+    outline: none;
+    background: #FAFCF8;
+    color: #344B3C;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 2;
+    transition: 0.25s ease;
+}
+
+#messageInput::placeholder {
+    color: #A2ACA0;
+}
+
+#messageInput:focus {
+    border-color: #71866B;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 4px rgba(113, 134, 107, 0.1);
+}
+
+/* Send button */
+
+#messageForm button {
+    align-self: flex-start;
+    min-width: 145px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #71866B, #526B55);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+#messageForm button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(82, 107, 85, 0.2);
+}
+
+/* Footer */
+
+.conversation-container footer {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.conversation-container footer a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border: 1px solid #71866B;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.85);
+    color: #526B55;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.conversation-container footer a:hover {
+    background: #71866B;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+
+    .conversation-container {
+        width: 93%;
+        padding: 35px 0;
+    }
+
+    .conversation-container > header h1 {
+        font-size: 23px;
+    }
+
+    .conversation-section,
+    #sendMessageSection {
+        padding: 20px;
+    }
+
+    #conversationDetails {
+        padding: 18px;
+    }
+
+    .message-item {
+        max-width: 92%;
+        min-width: 0;
+    }
+
+    .conversation-section h2,
+    #sendMessageSection h2 {
+        font-size: 17px;
+    }
+
+    #messageForm button {
+        width: 100%;
+    }
+
+    .conversation-container footer a {
+        width: 100%;
+    }
+}
+
+/* =====================================
+   Modern Chat Composer
+===================================== */
+
+#sendMessageSection {
+    position: relative;
+    padding: 25px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.95);
+}
+
+#sendMessageSection h2 {
+    margin-bottom: 20px;
+}
+
+#messageForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.chat-input-wrapper {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1.5px solid #DFE7DA;
+    border-radius: 22px;
+    background: #FAFCF9;
+    transition: all 0.25s ease;
+}
+
+.chat-input-wrapper:focus-within {
+    border-color: #71866B;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 4px rgba(113, 134, 107, 0.09);
+}
+
+#messageInput {
+    flex: 1;
+    width: 100%;
+    min-height: 45px;
+    max-height: 160px;
+    resize: none;
+    padding: 11px 8px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #344B3C;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+#messageInput:focus {
+    border: none;
+    box-shadow: none;
+}
+
+#messageInput::placeholder {
+    color: #A2ACA0;
+}
+
+#sendMessageButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 45px;
+    height: 45px;
+    padding: 0;
+    border: none;
+    border-radius: 15px;
+    background: #71866B;
+    color: white;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+#sendMessageButton svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+#sendMessageButton:disabled {
+    background: #E4E9E1;
+    color: #A7B0A3;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+#sendMessageButton:not(:disabled):hover {
+    background: #526B55;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(82, 107, 85, 0.2);
+}
+
+.chat-hint {
+    margin: 3px 8px 0;
+    color: #9AA397;
+    font-size: 11px;
+}
+
+@media (max-width: 650px) {
+    #sendMessageSection {
+        padding: 18px;
+    }
+
+    .chat-input-wrapper {
+        gap: 7px;
+        padding: 8px;
+    }
+
+    #sendMessageButton {
+        width: 42px;
+        height: 42px;
+    }
+}
+
+/* =====================================
+   Integrated Chat Layout
+===================================== */
+
+/* تاریخچه و ارسال پیام در یک کارت */
+
+.conversation-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 28px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(113, 134, 107, 0.13);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 10px 30px rgba(52, 75, 60, 0.06);
+}
+
+/* بخش ارسال پیام دیگر کارت جداگانه نیست */
+
+#sendMessageSection {
+    margin: 0;
+    padding: 20px 0 0;
+    border: none;
+    border-top: 1px solid #EDF0EA;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+/* فاصله عنوان ارسال پیام */
+
+#sendMessageSection h2 {
+    margin: 0 0 15px;
+    font-size: 16px;
+}
+
+/* دکمه کاملاً گرد */
+
+#sendMessageButton {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    padding: 0;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* اندازه آیکون ارسال */
+
+#sendMessageButton svg {
+    width: 21px;
+    height: 21px;
+}
+
+/* فاصله تاریخچه از کادر ارسال */
+
+#messagesList {
+    padding-bottom: 20px;
+}
+
+/* موبایل */
+
+@media (max-width: 650px) {
+
+    .conversation-section {
+        padding: 20px;
+    }
+
+    #sendMessageSection {
+        padding-top: 17px;
+    }
+
+    #sendMessageButton {
+        width: 43px;
+        height: 43px;
+        min-width: 43px;
+    }
+}
+
+/* Final fix: circular send button */
+
+#messageForm #sendMessageButton {
+    width: 46px;
+    min-width: 46px;
+    max-width: 46px;
+    height: 46px;
+    min-height: 46px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 50%;
+    flex: 0 0 46px;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-end;
+    background: #71866B;
+}
+
+#messageForm #sendMessageButton:disabled {
+    background: #E4E9E1;
+    color: #A7B0A3;
+    border-radius: 50%;
+}
+
+#messageForm #sendMessageButton:not(:disabled):hover {
+    background: #526B55;
+    border-radius: 50%;
+    transform: translateY(-2px);
+}
+
+#messageForm #sendMessageButton svg {
+    width: 21px;
+    height: 21px;
+}
