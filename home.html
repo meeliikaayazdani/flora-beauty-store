@@ -1,797 +1,279 @@
-﻿<!DOCTYPE html>
-<html>
-  <head>
-    <title>Home</title>
-    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-    <meta http-equiv="content-type" content="text/html; charset=utf-8"/>
-    <link href="resources/css/axure_rp_page.css" type="text/css" rel="stylesheet"/>
-    <link href="data/styles.css" type="text/css" rel="stylesheet"/>
-    <link href="files/home/styles.css" type="text/css" rel="stylesheet"/>
-    <script src="resources/scripts/jquery-3.2.1.min.js"></script>
-    <script src="resources/scripts/axure/axQuery.js"></script>
-    <script src="resources/scripts/axure/globals.js"></script>
-    <script src="resources/scripts/axutils.js"></script>
-    <script src="resources/scripts/axure/annotation.js"></script>
-    <script src="resources/scripts/axure/axQuery.std.js"></script>
-    <script src="resources/scripts/axure/doc.js"></script>
-    <script src="resources/scripts/messagecenter.js"></script>
-    <script src="resources/scripts/axure/events.js"></script>
-    <script src="resources/scripts/axure/recording.js"></script>
-    <script src="resources/scripts/axure/action.js"></script>
-    <script src="resources/scripts/axure/expr.js"></script>
-    <script src="resources/scripts/axure/geometry.js"></script>
-    <script src="resources/scripts/axure/flyout.js"></script>
-    <script src="resources/scripts/axure/model.js"></script>
-    <script src="resources/scripts/axure/repeater.js"></script>
-    <script src="resources/scripts/axure/sto.js"></script>
-    <script src="resources/scripts/axure/utils.temp.js"></script>
-    <script src="resources/scripts/axure/variables.js"></script>
-    <script src="resources/scripts/axure/drag.js"></script>
-    <script src="resources/scripts/axure/move.js"></script>
-    <script src="resources/scripts/axure/visibility.js"></script>
-    <script src="resources/scripts/axure/style.js"></script>
-    <script src="resources/scripts/axure/adaptive.js"></script>
-    <script src="resources/scripts/axure/tree.js"></script>
-    <script src="resources/scripts/axure/init.temp.js"></script>
-    <script src="resources/scripts/axure/legacy.js"></script>
-    <script src="resources/scripts/axure/viewer.js"></script>
-    <script src="resources/scripts/axure/math.js"></script>
-    <script src="resources/scripts/axure/jquery.nicescroll.min.js"></script>
-    <script src="data/document.js"></script>
-    <script src="files/home/data.js"></script>
-    <script type="text/javascript">
-      $axure.utils.getTransparentGifPath = function() { return 'resources/images/transparent.gif'; };
-      $axure.utils.getOtherPath = function() { return 'resources/Other.html'; };
-      $axure.utils.getReloadPath = function() { return 'resources/reload.html'; };
-    </script>
-   
-<style>
-/* پس‌زمینه تار و محو پنجره */
-.flora-login-overlay {
-    position: fixed !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    display: none;
-    align-items: center !important;
-    justify-content: center !important;
-    background: rgba(35, 45, 38, 0.48) !important;
-    backdrop-filter: blur(9px);
-    -webkit-backdrop-filter: blur(9px);
-    z-index: 999999 !important;
-    padding: 20px;
-    box-sizing: border-box;
-}
+﻿
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flora | فروشگاه زیبایی و مراقبت</title>
+    <link rel="stylesheet" href="css/style.css">
 
-/* کارت شیشه‌ای با گرادیان سبز و صورتی */
-#u27 .flora-login-card {
-    position: relative;
-    width: 100%;
-    max-width: 440px;
-    padding: 42px 38px;
-    box-sizing: border-box;
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-    background: linear-gradient(
-        135deg,
-        rgba(174, 220, 185, 0.48),
-        rgba(244, 190, 214, 0.52)
-    ) !important;
+        body {
+            font-family: inherit;
+            background: #fff;
+            color: #333B35;
+            line-height: 1.8;
+        }
 
-    backdrop-filter: blur(28px) saturate(170%);
-    -webkit-backdrop-filter: blur(28px) saturate(170%);
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
 
-    border: 1px solid rgba(255, 255, 255, 0.65);
-    border-radius: 25px;
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
 
-    box-shadow:
-        0 18px 55px rgba(25, 55, 38, 0.22),
-        inset 0 1px 2px rgba(255, 255, 255, 0.65);
+        .header {
+            background: #fff;
+            box-shadow: 0 2px 12px rgba(0,0,0,.06);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
 
-    animation: floraModalShow 0.3s ease;
-}
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            gap: 20px;
+        }
 
-/* انیمیشن باز شدن */
-@keyframes floraModalShow {
-    from {
-        opacity: 0;
-        transform: translateY(15px) scale(0.97);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
+        .logo {
+            color: #385344;
+            font-size: 30px;
+            font-weight: bold;
+        }
 
-/* عنوان خوش‌آمدگویی */
-#u27 .flora-login-card h2 {
-    text-align: center !important;
-    direction: rtl;
-    color: #315f43;
-    font-size: 25px;
-    font-weight: bold;
-    margin: 0 0 12px;
-}
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
 
-/* توضیحات زیر عنوان */
-#u27 .flora-login-card > p:not(.flora-register-text) {
-    text-align: center !important;
-    direction: rtl;
-    color: #536b5b;
-    font-size: 14px;
-    line-height: 2;
-    margin: 0 0 25px;
-}
+        .nav-links a {
+            font-size: 14px;
+            transition: .2s;
+        }
 
-/* گروه فیلدها */
-#u27 .flora-form-group {
-    width: 100%;
-    margin-bottom: 19px;
-    direction: rtl !important;
-    text-align: right !important;
-}
+        .nav-links a:hover {
+            color: #78977B;
+        }
 
-/* عنوان ایمیل و رمز عبور */
-#u27 .flora-form-group label {
-    display: block !important;
-    width: 100%;
-    text-align: right !important;
-    direction: rtl !important;
-    color: #355b43;
-    font-size: 14px;
-    font-weight: bold;
-    margin-bottom: 9px;
-}
+        .hero {
+            background: linear-gradient(120deg, #F5E6EF, #E8B7C2);
+            border-radius: 22px;
+            margin: 35px auto;
+            padding: 65px 45px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
 
-/* کادرهای ورود */
-#u27 .flora-form-group input {
-    display: block;
-    width: 100%;
-    height: 49px;
-    padding: 0 15px;
+        .hero-content {
+            max-width: 600px;
+        }
 
-    direction: rtl !important;
-    text-align: right !important;
+        .hero h1 {
+            font-size: 34px;
+            color: #385344;
+            margin-bottom: 15px;
+        }
 
-    background: rgba(255, 255, 255, 0.48) !important;
-    border: 1px solid rgba(255, 255, 255, 0.8);
-    border-radius: 12px;
+        .hero p {
+            color: #555;
+            margin-bottom: 25px;
+        }
 
-    color: #344b3b;
-    font-family: inherit;
-    font-size: 14px;
-    outline: none;
-    box-sizing: border-box;
-    transition: 0.25s;
-}
+        .main-button {
+            display: inline-block;
+            background: #385344;
+            color: white;
+            padding: 11px 28px;
+            border-radius: 10px;
+            transition: .2s;
+        }
 
-#u27 .flora-form-group input:focus {
-    background: rgba(255, 255, 255, 0.72) !important;
-    border-color: #6b9e7b;
-    box-shadow: 0 0 0 3px rgba(91, 153, 108, 0.15);
-}
+        .main-button:hover {
+            background: #78977B;
+        }
 
-/* پیام خطا */
-#u27 .flora-login-error {
-    text-align: right;
-    direction: rtl;
-    color: #a83f5c;
-    background: rgba(255, 230, 237, 0.75);
-    border: 1px solid rgba(210, 120, 145, 0.3);
-    border-radius: 10px;
-    padding: 10px;
-    font-size: 13px;
-}
+        .hero-icon {
+            font-size: 100px;
+        }
 
-#u27 [hidden] {
-    display: none !important;
-}
+        .section {
+            margin: 55px auto;
+        }
 
-/* دکمه ورود */
-#u27 .flora-login-button {
-    display: block;
-    width: 100%;
-    height: 49px;
-    margin-top: 22px;
+        .section-title {
+            text-align: center;
+            color: #385344;
+            font-size: 26px;
+            margin-bottom: 30px;
+        }
 
-    background: linear-gradient(
-        100deg,
-        #477e59,
-        #6b9b78
-    ) !important;
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
 
-    color: white;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: 12px;
+        .category-card {
+            background: white;
+            border-radius: 17px;
+            padding: 30px 15px;
+            text-align: center;
+            box-shadow: 0 5px 18px rgba(0,0,0,.06);
+            transition: .2s;
+        }
 
-    font-family: inherit;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.25s;
-}
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
 
-#u27 .flora-login-button:hover {
-    background: linear-gradient(
-        100deg,
-        #356c49,
-        #588b68
-    ) !important;
-
-    transform: translateY(-2px);
-    box-shadow: 0 7px 18px rgba(55, 110, 73, 0.25);
-}
-
-/* ثبت‌نام وسط‌چین */
-#u27 .flora-register-text {
-    display: block;
-    width: 100%;
-    text-align: center !important;
-    direction: rtl;
-    color: #536b5b;
-    font-size: 14px;
-    margin: 24px 0 0;
-}
-
-#u27 .flora-register-text a {
-    color: #356f4b;
-    font-weight: bold;
-    text-decoration: none;
-    transition: 0.2s;
-}
-
-#u27 .flora-register-text a:hover {
-    color: #bd6b89;
-    text-decoration: underline;
-}
-
-/* دکمه بستن */
-#u27 #floraCloseLogin {
-    position: absolute;
-    top: 16px;
-    left: 17px;
-    width: 35px;
-    height: 35px;
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.45);
-    color: #52715b;
-    font-size: 22px;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-#u27 #floraCloseLogin:hover {
-    background: rgba(255, 225, 236, 0.8);
-    color: #b45d7b;
-    transform: rotate(90deg);
-}
-
-/* نمایش در موبایل */
-@media (max-width: 480px) {
-    #u27 .flora-login-card {
-        padding: 38px 23px;
-        border-radius: 20px;
-    }
-
-    #u27 .flora-login-card h2 {
-        font-size: 22px;
-    }
-}
+        .category-card span {
+            font-size: 35px;
+            display: block;
+            margin-bottom: 10px;
+        }
 </style>
+</head>
+<body>
 
-  </head>
-  <body>
-    <div id="base" class="">
+<header class="header">
+    <div class="container nav">
+        <a href="home.html" class="logo">Flora</a>
 
-      <!-- Unnamed (Rectangle) -->
-      <div id="u5" class="ax_default label">
-        <div id="u5_div" class=""></div>
-        <div id="u5_text" class="text " style="display:none; visibility: hidden">
-          <p></p>
-        </div>
-      </div>
+        <nav class="nav-links">
+            <a href="home.html">صفحه اصلی</a>
+            <a href="products.html">محصولات</a>
+            <a href="cart.html">سبد خرید</a>
+            <a href="orders.html">سفارش‌های من</a>
+        </nav>
+    </div>
+</header>
 
-      <!-- Unnamed (Rectangle) -->
-      <div id="u6" class="ax_default box_1">
-        <img id="u6_img" class="img " src="images/home/u6.svg"/>
-        <div id="u6_text" class="text " style="display:none; visibility: hidden">
-          <p></p>
-        </div>
-      </div>
+<main class="container">
 
-      <!-- Unnamed (Group) -->
-      <div id="u7" class="ax_default" data-left="-108.999987965465" data-top="1153.98046524036" data-width="1700.99998667747" data-height="259.019534759643">
-
-        <!-- Unnamed (Rectangle) -->
-        <div id="u8" class="ax_default box_1">
-          <div id="u8_div" class=""></div>
-          <div id="u8_text" class="text " style="display:none; visibility: hidden">
-            <p></p>
-          </div>
-        </div>
-
-        <!-- Unnamed (Group) -->
-        <div id="u9" class="ax_default" data-left="-108.999987965465" data-top="1153.98046524036" data-width="1700.99998667747" data-height="244.019534759643">
-
-          <!-- Unnamed (Rectangle) -->
-          <div id="u10" class="ax_default paragraph">
-            <div id="u10_div" class=""></div>
-            <div id="u10_text" class="text ">
-              <p><span>درباره فلورا</span></p>
-            </div>
-          </div>
-
-          <!-- Unnamed (Rectangle) -->
-          <div id="u11" class="ax_default paragraph">
-            <div id="u11_div" class=""></div>
-            <div id="u11_text" class="text ">
-              <p><span>دسترسی سریع</span></p>
-            </div>
-          </div>
-
-          <!-- Unnamed (Rectangle) -->
-          <div id="u12" class="ax_default paragraph">
-            <div id="u12_div" class=""></div>
-            <div id="u12_text" class="text ">
-              <p><span>ما در فلورا تلاش میکنیم مجموعه ای از محصولات</span></p><p><span><br></span></p><p><span>آرایشی و مراقبت پوستی و بهداشتی را گردآوری</span></p><p><span><br></span></p><p><span>کنیم تا تجربه ای دلنشین از زیبایی و مراقبت از خود</span></p><p><span><br></span></p><p><span>داشته باشی </span></p>
-            </div>
-          </div>
-
-          <!-- Unnamed (Rectangle) -->
-          <div id="u13" class="ax_default paragraph">
-            <div id="u13_div" class=""></div>
-            <div id="u13_text" class="text ">
-              <p><span>ارتباط با ما</span></p>
-            </div>
-          </div>
-
-          <!-- Unnamed (Rectangle) -->
-          <div id="u14" class="ax_default paragraph">
-            <div id="u14_div" class=""></div>
-            <div id="u14_text" class="text ">
-              <p><span>شماره تماس</span></p><p><span><br></span></p><p><span>ایمیل</span></p><p><span><br></span></p><p><span>اینستا گرام</span></p>
-            </div>
-          </div>
-
-          <!-- Unnamed (Rectangle) -->
-          <div id="u15" class="ax_default paragraph">
-            <div id="u15_div" class=""></div>
-            <div id="u15_text" class="text ">
-              <p><span>۰۹۱۷۲۷۱۰۶۵۵</span></p>
-            </div>
-          </div>
-
-          <!-- Unnamed (Rectangle) -->
-          <div id="u16" class="ax_default paragraph">
-            <div id="u16_div" class=""></div>
-            <div id="u16_text" class="text ">
-              <p><span>flora.shop@gmail.com</span></p>
-            </div>
-          </div>
-
-          <!-- Unnamed (Rectangle) -->
-          <div id="u17" class="ax_default paragraph">
-            <div id="u17_div" class=""></div>
-            <div id="u17_text" class="text ">
-              <p><span>2026 Flora. All Rights Reserved</span></p>
-            </div>
-          </div>
-
-          <!-- Unnamed (Rectangle) -->
-          <div id="u18" class="ax_default paragraph">
-            <div id="u18_div" class=""></div>
-            <div id="u18_text" class="text ">
-              <p><span>@flora.shop</span></p>
-            </div>
-          </div>
-
-          <!-- Unnamed (Rectangle) -->
-          <div id="u19" class="ax_default label">
-            <div id="u19_div" class=""></div>
-            <div id="u19_text" class="text ">
-              <p><span>خانه</span></p>
-            </div>
-          </div>
-
-          <!-- Unnamed (Rectangle) -->
-          <div id="u20" class="ax_default label">
-            <div id="u20_div" class=""></div>
-            <div id="u20_text" class="text ">
-              <p><span>محصولات آرایشی</span></p>
-            </div>
-          </div>
-
-          <!-- Unnamed (Rectangle) -->
-          <div id="u21" class="ax_default label">
-            <div id="u21_div" class=""></div>
-            <div id="u21_text" class="text ">
-              <p><span>محصولات مراقبتی</span></p>
-            </div>
-          </div>
-
-          <!-- Unnamed (Line) -->
-          <div id="u22" class="ax_default line">
-            <img id="u22_img" class="img " src="images/home/u22.svg"/>
-            <div id="u22_text" class="text " style="display:none; visibility: hidden">
-              <p></p>
-            </div>
-          </div>
-
-          <!-- Unnamed (Line) -->
-          <div id="u23" class="ax_default line">
-            <img id="u23_img" class="img " src="images/home/u23.svg"/>
-            <div id="u23_text" class="text " style="display:none; visibility: hidden">
-              <p></p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Unnamed (Image) -->
-      <div id="u24" class="ax_default image">
-        <img id="u24_img" class="img " src="images/home/u24.png"/>
-        <div id="u24_text" class="text " style="display:none; visibility: hidden">
-          <p></p>
-        </div>
-      </div>
-
-      <!-- Unnamed (Rectangle) -->
-      <div id="u25" class="ax_default paragraph">
-        <div id="u25_div" class=""></div>
-        <div id="u25_text" class="text ">
-          <p><span>زیبایی به سبک</span></p><p><span>&nbsp;طبیعت</span></p>
-        </div>
-      </div>
-
-      <!-- Unnamed (Rectangle) -->
-      <div id="u26" class="ax_default paragraph">
-        <div id="u26_div" class=""></div>
-        <div id="u26_text" class="text ">
-          <p><span>زیبایی طبیعی خودت رو با</span></p><p><span>&nbsp;محصوات آرایشی و مراقبتی</span></p><p><span>&nbsp;لورا کشف کن</span></p>
-        </div>
-      </div>
-
-      <!-- Unnamed (Dynamic Panel) -->
-       <div id="u27" class="flora-login-overlay"
-     style="display: none; visibility: hidden;">
-
-    <div class="flora-login-card">
-
-        <button type="button"
-                id="floraCloseLogin"
-                class="flora-close-button">
-            ×
-        </button>
-
-        <h2>به فلورا خوش آمدی</h2>
-        <p>برای ورود به حساب کاربری اطلاعاتت رو وارد کن.</p>
-
-        <form id="loginForm" data-login-mode="modal">
-
-            <div class="flora-form-group">
-                <label for="email">ایمیل یا شماره موبایل:</label>
-
-                <input
-                    type="text"
-                    id="email"
-                    name="email"
-                    placeholder="ایمیل یا شماره موبایل"
-                    required
-                >
-            </div>
-
-            <div class="flora-form-group">
-                <label for="password">رمز عبور:</label>
-
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    placeholder="رمز عبور"
-                    required
-                >
-            </div>
-
-            <p id="loginMessage"
-               class="flora-login-error"
-               role="alert"
-               hidden>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>زیبایی، از مراقبت شروع می‌شود</h1>
+            <p>
+                در فلورا، مجموعه‌ای از محصولات آرایشی و مراقبتی
+                را برای تجربه‌ای لذت‌بخش از زیبایی پیدا کنید.
             </p>
-
-            <button type="submit" class="flora-login-button">
-                ورود
-            </button>
-
-        </form>
-
-        <p class="flora-register-text">
-            حساب کاربری نداری؟
-            <a href="pages/account/register.html">ثبت‌نام کن</a>
-        </p>
-
-    </div>
-</div>
-
-            <!-- Unnamed (Rectangle) -->
-            <div id="u29" class="ax_default paragraph">
-              <div id="u29_div" class=""></div>
-              <div id="u29_text" class="text ">
-                <p><span>&nbsp;</span></p>
-              </div>
-            </div>
-
-            <!-- Unnamed (Rectangle) -->
-            <div id="u30" class="ax_default paragraph">
-              <div id="u30_div" class=""></div>
-              <div id="u30_text" class="text " style="display:none; visibility: hidden">
-                <p></p>
-              </div>
-            </div>
-
-            <!-- Unnamed (Rectangle) -->
-            <div id="u31" class="ax_default paragraph">
-              <div id="u31_div" class=""></div>
-              <div id="u31_text" class="text ">
-                <p><span>به فلورا خوش آمدی</span></p>
-              </div>
-            </div>
-
-            <!-- Unnamed (Rectangle) -->
-            <div id="u32" class="ax_default paragraph">
-              <div id="u32_div" class=""></div>
-              <div id="u32_text" class="text " style="display:none; visibility: hidden">
-                <p></p>
-              </div>
-            </div>
-
-            <!-- Unnamed (Rectangle) -->
-            <div id="u33" class="ax_default paragraph">
-              <div id="u33_div" class=""></div>
-              <div id="u33_text" class="text ">
-                <p><span>نام کاربری</span></p>
-              </div>
-            </div>
-
-            <!-- Unnamed (Text Field) -->
-            <div id="u34" class="ax_default text_field">
-              <div id="u34_div" class=""></div>
-              <input id="u34_input" type="text" value="" class="u34_input"/>
-            </div>
-
-            <!-- Unnamed (Rectangle) -->
-            <div id="u35" class="ax_default button">
-              <div id="u35_div" class=""></div>
-              <div id="u35_text" class="text ">
-                <p><span>عضویت</span></p>
-              </div>
-            </div>
-
-            <!-- Unnamed (Rectangle) -->
-            <div id="u36" class="ax_default paragraph">
-              <img id="u36_img" class="img " src="images/home/u36.svg"/>
-              <div id="u36_text" class="text ">
-                <p><span>x</span></p>
-              </div>
-            </div>
-
-            <!-- Unnamed (Rectangle) -->
-            <div id="u37" class="ax_default paragraph">
-              <div id="u37_div" class=""></div>
-              <div id="u37_text" class="text ">
-                <p><span>رمز عبور</span></p>
-              </div>
-            </div>
-
-            <!-- Unnamed (Text Field) -->
-            <div id="u38" class="ax_default text_field">
-              <div id="u38_div" class=""></div>
-              <input id="u38_input" type="text" value="" class="u38_input"/>
-            </div>
-
-            <!-- Unnamed (Rectangle) -->
-            <div id="u39" class="ax_default button">
-              <div id="u39_div" class=""></div>
-              <div id="u39_text" class="text ">
-                <p><span>ورود</span></p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Unnamed (Rectangle) -->
-      <div id="u40" class="ax_default box_1">
-        <div id="u40_div" class=""></div>
-        <div id="u40_text" class="text " style="display:none; visibility: hidden">
-          <p></p>
-        </div>
-      </div>
-
-      <!-- Unnamed (Rectangle) -->
-      <div id="u41" class="ax_default paragraph">
-        <div id="u41_div" class=""></div>
-        <div id="u41_text" class="text ">
-          <p><span>Flora</span></p>
-        </div>
-      </div>
-
-      <!-- Unnamed (Rectangle) -->
-      <div id="u42" class="ax_default label">
-        <div id="u42_div" class=""></div>
-        <div id="u42_text" class="text ">
-          <p><span>خانه</span></p>
-        </div>
-      </div>
-
-      <!-- Unnamed (Rectangle) -->
-      <div id="u43" class="ax_default label">
-        <div id="u43_div" class=""></div>
-        <div id="u43_text" class="text ">
-          <p><span>محصولات آرایشی</span></p>
-        </div>
-      </div>
-
-      <!-- Unnamed (Rectangle) -->
-      <div id="u44" class="ax_default label">
-        <div id="u44_div" class=""></div>
-        <div id="u44_text" class="text ">
-          <p><span>جستجو</span></p>
-        </div>
-      </div>
-
-      <!-- Unnamed (Rectangle) -->
-      <div id="u45" class="ax_default label">
-        <div id="u45_div" class=""></div>
-        <div id="u45_text" class="text ">
-          <p><span>ورود/عضویت</span></p>
-        </div>
-      </div>
-
-      
-      <!-- ورود کارشناس -->
-<div id="floraExpertEntry" class="ax_default label">
-    <div id="floraExpertEntry_div"></div>
-
-    <div id="floraExpertEntry_text" class="text">
-        <p>
-            <a href="pages/expert/login.html">
-                ورود کارشناس
+            <a href="products.html" class="main-button">
+                مشاهده محصولات
             </a>
+        </div>
+
+        <div class="hero-icon">🌸</div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">دسته‌بندی محصولات</h2>
+
+        <div class="category-grid">
+            <a href="products.html" class="category-card">
+                <span>💄</span>
+                <h3>آرایش صورت</h3>
+            </a>
+
+            <a href="products.html" class="category-card">
+                <span>💋</span>
+                <h3>آرایش لب</h3>
+            </a>
+
+            <a href="products.html" class="category-card">
+                <span>🧴</span>
+                <h3>مراقبت پوست</h3>
+            </a>
+
+            <a href="products.html" class="category-card">
+                <span>🫧</span>
+                <h3>مراقبت مو</h3>
+            </a>
+        </div>
+    </section>
+</main>
+
+<section class="section">
+    <h2 class="section-title">محبوب‌ترین محصولات</h2>
+
+    <div class="category-grid">
+        <div class="category-card">
+            <span>💄</span>
+            <h3>کانسیلر</h3>
+            <p>۴۴۵,۰۰۰ تومان</p>
+        </div>
+
+        <div class="category-card">
+            <span>💋</span>
+            <h3>تینت ژله‌ای</h3>
+            <p>۴۳۸,۴۵۰ تومان</p>
+        </div>
+
+        <div class="category-card">
+            <span>👁️</span>
+            <h3>ریمل</h3>
+            <p>۳۷۶,۰۰۰ تومان</p>
+        </div>
+
+        <div class="category-card">
+            <span>🧴</span>
+            <h3>آبرسان</h3>
+            <p>۳۹۵,۰۰۰ تومان</p>
+        </div>
+    </div>
+
+    <div style="text-align:center; margin-top:30px;">
+        <a href="products.html" class="main-button">
+            مشاهده همه محصولات
+        </a>
+    </div>
+</section>
+
+<section class="section">
+    <div class="hero">
+        <div class="hero-content">
+            <h2>تجربه‌ای متفاوت از خرید زیبایی</h2>
+            <p>
+                فلورا همراه شماست تا با انتخاب محصولات مناسب،
+                از مراقبت روزانه خود لذت ببرید.
+            </p>
+            <a href="products.html" class="main-button">
+                شروع خرید
+            </a>
+        </div>
+        <div class="hero-icon">🌷</div>
+    </div>
+</section>
+
+</main>
+
+<footer style="background:#385344; color:white; padding:35px 0; text-align:center;">
+    <div class="container">
+        <h2>Flora</h2>
+        <p>زیبایی و مراقبت، با انتخابی هوشمندانه</p>
+        <p>ایمیل: flora.shop@gmail.com</p>
+        <p>اینستاگرام: @flora.shop</p>
+        <p style="margin-top:15px; font-size:13px;">
+            تمامی حقوق برای فروشگاه فلورا محفوظ است.
         </p>
     </div>
-</div>
+</footer>
 
-      <!-- Unnamed (Rectangle) -->
-      <div id="u46" class="ax_default label">
-        <div id="u46_div" class=""></div>
-        <div id="u46_text" class="text ">
-          <p><span>سبد خرید</span></p>
-        </div>
-      </div>
-
-      <!-- Unnamed (Rectangle) -->
-      <div id="u47" class="ax_default label">
-        <div id="u47_div" class=""></div>
-        <div id="u47_text" class="text ">
-          <p><span>محصولات مراقبتی</span></p>
-        </div>
-      </div>
-
-      <!-- Unnamed (Line) -->
-      <div id="u48" class="ax_default line">
-        <img id="u48_img" class="img " src="images/home/u22.svg"/>
-        <div id="u48_text" class="text " style="display:none; visibility: hidden">
-          <p></p>
-        </div>
-      </div>
-    </div>
-    <script src="resources/scripts/axure/ios.js"></script>
-    <script>
-    document.addEventListener("DOMContentLoaded", function () {
-
-        const modal = document.getElementById("u27");
-        const loginButton = document.getElementById("u45");
-        const closeButton = document.getElementById("floraCloseLogin");
-        const loginCard = document.querySelector(".flora-login-card");
-
-        // تغییر نوشته دکمه ورود به حساب کاربری
-        function updateAccountButton() {
-
-            const accountText = document.querySelector("#u45_text span");
-
-            if (accountText) {
-
-                if (localStorage.getItem("floraLoggedIn") === "true") {
-                    accountText.textContent = "حساب کاربری";
-                } else {
-                    accountText.textContent = "ورود/عضویت";
-                }
-            }
-        }
-
-        // باز کردن پنجره ورود
-        function openLoginModal() {
-
-            if (modal) {
-                modal.style.display = "flex";
-                modal.style.visibility = "visible";
-            }
-        }
-
-        // بستن پنجره ورود
-        function closeLoginModal() {
-
-            if (modal) {
-                modal.style.display = "none";
-                modal.style.visibility = "hidden";
-            }
-        }
-
-        // کلیک روی ورود/عضویت در صفحه اصلی
-        if (loginButton) {
-
-            loginButton.addEventListener("click", function (event) {
-
-                event.preventDefault();
-                event.stopImmediatePropagation();
-
-                if (localStorage.getItem("floraLoggedIn") === "true") {
-
-                    window.location.href = "pages/account/profile.html";
-
-                } else {
-
-                    openLoginModal();
-                }
-
-            }, true);
-        }
-
-        // دکمه بستن پنجره
-        if (closeButton) {
-            closeButton.addEventListener("click", closeLoginModal);
-        }
-
-        // بستن پنجره با کلیک روی فضای تاریک اطراف
-        if (modal) {
-
-            modal.addEventListener("click", function (event) {
-
-                if (event.target === modal) {
-                    closeLoginModal();
-                }
-            });
-        }
-
-        // جلوگیری از بسته شدن پنجره با کلیک داخل فرم
-        if (loginCard) {
-            loginCard.addEventListener("click", function (event) {
-                event.stopPropagation();
-            });
-        }
-
-        // بستن پنجره با کلید Escape
-        document.addEventListener("keydown", function (event) {
-
-            if (event.key === "Escape") {
-                closeLoginModal();
-            }
-        });
-
-        // بعد از ورود موفق
-        document.addEventListener("flora:login-success", function () {
-
-            closeLoginModal();
-            updateAccountButton();
-
-        });
-
-        // بررسی وضعیت ورود هنگام باز شدن صفحه
-        updateAccountButton();
-
-    });
-</script>
-
-<script type="module" src="js/account/auth.js"></script>
-  </body>
+</body>
 </html>
