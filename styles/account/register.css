@@ -1,0 +1,271 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+/* =========================
+   تنظیمات عمومی
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    direction: rtl;
+    min-height: 100vh;
+    padding: 35px 18px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(circle at 10% 15%, rgba(233, 169, 185, 0.35), transparent 35%),
+        radial-gradient(circle at 90% 85%, rgba(113, 134, 107, 0.25), transparent 35%),
+        linear-gradient(135deg, #F9E5E9, #F7F5F0, #DCE6D8);
+
+    color: #344B3C;
+}
+
+/* =========================
+   هدر صفحه
+========================= */
+
+header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+header h1 {
+    font-size: 29px;
+    font-weight: 800;
+    color: #344B3C;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 14px;
+    color: #71866B;
+    line-height: 1.9;
+}
+
+/* =========================
+   کارت ثبت نام
+========================= */
+
+main {
+    width: 100%;
+    max-width: 540px;
+}
+
+main section {
+    width: 100%;
+    padding: 35px 38px;
+
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 25px;
+
+    box-shadow:
+        0 15px 45px rgba(52, 75, 60, 0.10),
+        0 4px 12px rgba(200, 95, 130, 0.08);
+}
+
+section h2 {
+    text-align: center;
+    font-size: 21px;
+    font-weight: 800;
+    color: #C85F82;
+    margin-bottom: 28px;
+}
+
+/* =========================
+   فرم و فیلدها
+========================= */
+
+#registerForm {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+#registerForm > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#registerForm label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #344B3C;
+}
+
+#registerForm input:not([type="checkbox"]) {
+    width: 100%;
+    height: 47px;
+    padding: 0 15px;
+
+    font-family: inherit;
+    font-size: 13px;
+    color: #344B3C;
+
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #E8DDE0;
+    border-radius: 12px;
+
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+#registerForm input:not([type="checkbox"]):focus {
+    border-color: #C85F82;
+    box-shadow: 0 0 0 3px rgba(200, 95, 130, 0.12);
+    background: #FFFFFF;
+}
+
+#registerForm input::placeholder {
+    color: #A9AAA5;
+    font-size: 12px;
+}
+
+/* =========================
+   پذیرش قوانین
+========================= */
+
+#registerForm > div:has(#acceptTerms) {
+    flex-direction: row;
+    align-items: center;
+    gap: 9px;
+    margin-top: 3px;
+}
+
+#acceptTerms {
+    width: 17px;
+    height: 17px;
+    accent-color: #C85F82;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+#registerForm label[for="acceptTerms"] {
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    line-height: 1.8;
+}
+
+/* =========================
+   دکمه ثبت نام
+========================= */
+
+#registerForm button {
+    width: 100%;
+    height: 49px;
+    margin-top: 8px;
+
+    border: none;
+    border-radius: 13px;
+
+    background: linear-gradient(135deg, #C85F82, #E9A9B9);
+    color: #FFFFFF;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+
+    box-shadow: 0 7px 18px rgba(200, 95, 130, 0.22);
+}
+
+#registerForm button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(200, 95, 130, 0.30);
+}
+
+#registerForm button:active {
+    transform: translateY(0);
+}
+
+/* =========================
+   لینک ورود
+========================= */
+
+section > p {
+    text-align: center;
+    margin-top: 23px;
+    font-size: 12px;
+    color: #71866B;
+    line-height: 2;
+}
+
+section > p a {
+    color: #C85F82;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+section > p a:hover {
+    color: #344B3C;
+    text-decoration: underline;
+}
+
+/* =========================
+   فوتر
+========================= */
+
+footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #71866B;
+    font-size: 11px;
+}
+
+/* =========================
+   نمایش در موبایل
+========================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 25px 14px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    header p {
+        font-size: 12px;
+    }
+
+    main section {
+        padding: 27px 20px;
+        border-radius: 20px;
+    }
+
+    section h2 {
+        font-size: 19px;
+    }
+
+    #registerForm {
+        gap: 15px;
+    }
+
+    #registerForm input:not([type="checkbox"]) {
+        height: 45px;
+    }
+
+    #registerForm button {
+        height: 47px;
+    }
+}

@@ -6,6 +6,25 @@ const conversationDetails = document.getElementById("conversationDetails");
 const messagesList = document.getElementById("messagesList");
 const messageForm = document.getElementById("messageForm");
 const messageInput = document.getElementById("messageInput");
+const sendMessageButton = document.getElementById("sendMessageButton");
+
+// فعال و غیرفعال کردن دکمه ارسال
+messageInput.addEventListener("input", function () {
+    sendMessageButton.disabled = !messageInput.value.trim();
+});
+
+// ارسال پیام با Enter و خط جدید با Shift + Enter
+messageInput.addEventListener("keydown", function (event) {
+
+    if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+
+        if (messageInput.value.trim()) {
+            messageForm.requestSubmit();
+        }
+    }
+
+});
 
 // دریافت شناسه درخواست از آدرس صفحه
 const params = new URLSearchParams(window.location.search);
@@ -75,8 +94,20 @@ function getMyConsultation() {
     return consultation;
 }
 
+
 // نمایش اطلاعات درخواست
 function renderDetails(consultation) {
+
+    const subject =
+        consultation.subject ||
+        consultation.consultationSubject ||
+        "";
+
+    const message =
+        consultation.message ||
+        consultation.consultationMessage ||
+        "";
+
     conversationDetails.innerHTML = `
         <p>
             <strong>شماره درخواست:</strong>
@@ -85,10 +116,12 @@ function renderDetails(consultation) {
 
         <p>
             <strong>موضوع درخواست:</strong>
-            ${escapeHTML(getSubjectName(
-                consultation.subject ||
-                consultation.consultationSubject
-            ))}
+            ${escapeHTML(getSubjectName(subject))}
+        </p>
+
+        <p>
+            <strong>توضیحات درخواست:</strong>
+            ${escapeHTML(message || "توضیحی ثبت نشده است.")}
         </p>
 
         <p>
@@ -116,7 +149,7 @@ function renderMessages() {
         const isCustomer = message.sender === "customer";
 
         return `
-            <article class="message-item">
+    <article class="message-item ${isCustomer ? "customer-message" : "expert-message"}">
                 <h3>
                     ${isCustomer ? "شما" : "کارشناس فلورا"}
                 </h3>
@@ -180,6 +213,7 @@ if (!consultation) {
         }
 
         messageInput.value = "";
+        sendMessageButton.disabled = true;
 
         renderMessages();
 

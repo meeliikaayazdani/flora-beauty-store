@@ -1,6 +1,7 @@
 
 import ConsultationStorage from "../common/consultation-storage.js";
 import FloraStorage from "../common/storage.js";
+import ProductStorage from "../common/product-storage.js";
 
 // دریافت شناسه درخواست از آدرس صفحه
 const params = new URLSearchParams(window.location.search);
@@ -14,6 +15,18 @@ const assessmentInput = document.getElementById("assessment");
 const priorityInput = document.getElementById("priority");
 const opinionInput = document.getElementById("expertOpinion");
 const responseInput = document.getElementById("expertResponse");
+
+// عناصر مربوط به محصولات
+const productSearch = document.getElementById("productSearch");
+const productCatalog = document.getElementById("productCatalog");
+const selectedProductsContainer =
+    document.getElementById("selectedProducts");
+
+// نگهداری محصولات انتخاب‌شده
+let selectedProducts = [];
+
+// دریافت محصولات فروشگاه
+const allProducts = ProductStorage.getAll();
 
 // تبدیل موضوع درخواست به فارسی
 function getSubjectText(subject) {
@@ -30,7 +43,7 @@ function getSubjectText(subject) {
     return subjects[subject] || subject || "مشخص نشده";
 }
 
-// جلوگیری از اجرای کد HTML واردشده توسط کاربر
+// جلوگیری از اجرای کد HTML واردشده
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, character => {
         const entities = {
@@ -47,6 +60,17 @@ function escapeHTML(value) {
 
 // نمایش اطلاعات درخواست مشتری
 function showRequest(consultation) {
+
+    const subject =
+        consultation.consultationSubject ||
+        consultation.subject ||
+        "";
+
+    const message =
+        consultation.consultationMessage ||
+        consultation.message ||
+        "";
+
     requestSummary.innerHTML = `
         <p>
             <strong>نام مشتری:</strong>
@@ -60,7 +84,7 @@ function showRequest(consultation) {
 
         <p>
             <strong>موضوع درخواست:</strong>
-            ${escapeHTML(getSubjectText(consultation.consultationSubject))}
+            ${escapeHTML(getSubjectText(subject))}
         </p>
 
         <p>
@@ -70,30 +94,247 @@ function showRequest(consultation) {
 
         <p>
             <strong>توضیحات مشتری:</strong>
-            ${escapeHTML(consultation.consultationMessage)}
+            ${escapeHTML(message || "توضیحی ثبت نشده است.")}
         </p>
     `;
 }
 
-// دریافت درخواست
+// بررسی انتخاب بودن محصول
+function isProductSelected(productName) {
+    return selectedProducts.some(product =>
+        product.name === productName
+    );
+}
+
+// نمایش کاتالوگ محصولات
+function displayProducts(products) {
+
+    if (!products.length) {
+        productCatalog.innerHTML = `
+            <p>محصولی پیدا نشد 🌸</p>
+        `;
+        return;
+    }
+
+    productCatalog.innerHTML = products.map(product => {
+        const selected = isProductSelected(product.name);
+
+        return `
+            <div class="product-option">
+
+                <div class="product-option-info">
+
+                    <span class="product-option-image">
+                        ${escapeHTML(product.image)}
+                    </span>
+
+                    <div>
+                        <h3>${escapeHTML(product.name)}</h3>
+
+                        <p>
+                            ${escapeHTML(product.description)}
+                        </p>
+
+                        <strong>
+                            ${Number(product.price).toLocaleString("fa-IR")}
+                            تومان
+                        </strong>
+                    </div>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="select-product-btn"
+                    data-product-name="${escapeHTML(product.name)}"
+                    ${selected ? "disabled" : ""}
+                >
+                    ${selected ? "انتخاب شده ✓" : "افزودن محصول"}
+                </button>
+
+            </div>
+        `;
+    }).join("");
+}
+
+// نمایش محصولات انتخاب‌شده
+function displaySelectedProducts() {
+
+    if (!selectedProducts.length) {
+        selectedProductsContainer.innerHTML = `
+            <p>هنوز محصولی انتخاب نشده است.</p>
+        `;
+        return;
+    }
+
+    selectedProductsContainer.innerHTML =
+        selectedProducts.map(product => `
+            <div class="selected-product-item">
+
+                <div>
+                    <strong>
+                        ${escapeHTML(product.image)}
+                        ${escapeHTML(product.name)}
+                    </strong>
+
+                    <p>
+                        ${Number(product.price).toLocaleString("fa-IR")}
+                        تومان
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    class="remove-product-btn"
+                    data-product-name="${escapeHTML(product.name)}"
+                >
+                    حذف
+                </button>
+
+            </div>
+        `).join("");
+}
+
+// افزودن محصول به فهرست انتخاب‌شده
+function addProduct(productName) {
+
+    const product = ProductStorage.getByName(productName);
+
+    if (!product) return;
+
+    if (isProductSelected(productName)) return;
+
+    // ذخیره یک نسخه از اطلاعات محصول
+    selectedProducts.push({
+        name: product.name,
+        image: product.image,
+        description: product.description,
+        price: Number(product.price),
+        category: product.category
+    });
+
+    displayProducts(getFilteredProducts());
+    displaySelectedProducts();
+}
+
+// حذف محصول انتخاب‌شده
+function removeProduct(productName) {
+
+    selectedProducts = selectedProducts.filter(product =>
+        product.name !== productName
+    );
+
+    displayProducts(getFilteredProducts());
+    displaySelectedProducts();
+}
+
+// جستجوی محصولات
+function getFilteredProducts() {
+
+    const query = productSearch.value.trim().toLowerCase();
+
+    return allProducts.filter(product =>
+        product.name.toLowerCase().includes(query) ||
+        product.description.toLowerCase().includes(query)
+    );
+}
+
+// اجرای جستجو
+productSearch.addEventListener("input", function () {
+    displayProducts(getFilteredProducts());
+});
+
+// انتخاب محصول با کلیک
+productCatalog.addEventListener("click", function (event) {
+
+    const button = event.target.closest(".select-product-btn");
+
+    if (!button || button.disabled) return;
+
+    const productName = button.dataset.productName;
+
+    addProduct(productName);
+});
+
+// حذف محصول با کلیک
+selectedProductsContainer.addEventListener("click", function (event) {
+
+    const button = event.target.closest(".remove-product-btn");
+
+    if (!button) return;
+
+    removeProduct(button.dataset.productName);
+});
+
+// نمایش کاتالوگ
+displayProducts(allProducts);
+
+// دریافت درخواست مشاوره
 let consultation = ConsultationStorage.getById(consultationId);
 
 if (!consultation) {
-    requestSummary.innerHTML = "<p>درخواست موردنظر پیدا نشد.</p>";
+
+    requestSummary.innerHTML = `
+        <p>درخواست موردنظر پیدا نشد.</p>
+    `;
+
     replyForm.style.display = "none";
 
 } else {
+
     showRequest(consultation);
 
-    // نمایش اطلاعات قبلی در صورت وجود
+    // نمایش اطلاعات ارزیابی قبلی
     assessmentInput.value = consultation.assessment || "";
     priorityInput.value = consultation.priority || "";
     opinionInput.value = consultation.expertOpinion || "";
     responseInput.value = consultation.expertResponse || "";
-}
+
+    
+    // بازیابی محصولات پیشنهادی قبلی
+    if (Array.isArray(consultation.suggestedProducts)) {
+
+        selectedProducts = consultation.suggestedProducts
+            .map(savedProduct => {
+
+                const productName =
+                    typeof savedProduct === "string"
+                        ? savedProduct
+                        : savedProduct?.name;
+
+                if (!productName) return null;
+
+                const currentProduct =
+                    ProductStorage.getByName(productName);
+
+                if (!currentProduct) {
+                    // حفظ اطلاعات محصول ذخیره‌شده حتی اگر
+                    // دیگر در کاتالوگ فعلی وجود نداشته باشد.
+                    return typeof savedProduct === "object"
+                        ? savedProduct
+                        : null;
+                }
+
+                return {
+                    ...currentProduct,
+                    ...(
+                        typeof savedProduct === "object"
+                            ? savedProduct
+                            : {}
+                    )
+                };
+            })
+            .filter(Boolean);
+    }
+
+    displayProducts(allProducts);
+    displaySelectedProducts();
+    }
+
 
 // ثبت پاسخ کارشناس
 replyForm.addEventListener("submit", function (event) {
+
     event.preventDefault();
 
     if (!consultation) {
@@ -106,16 +347,21 @@ replyForm.addEventListener("submit", function (event) {
     const expertOpinion = opinionInput.value.trim();
     const expertResponse = responseInput.value.trim();
 
-    if (!assessment || !priority || !expertOpinion || !expertResponse) {
+    if (
+        !assessment ||
+        !priority ||
+        !expertOpinion ||
+        !expertResponse
+    ) {
         alert("لطفاً تمام قسمت‌ها را تکمیل کنید.");
         return;
     }
 
-    // ذخیره پاسخ و تغییر وضعیت درخواست
+    // ثبت پاسخ و محصولات پیشنهادی
     const success = ConsultationStorage.answer(
         consultationId,
         expertResponse,
-        []
+        selectedProducts
     );
 
     if (!success) {
@@ -123,7 +369,7 @@ replyForm.addEventListener("submit", function (event) {
         return;
     }
 
-    // ذخیره ارزیابی تخصصی و اولویت درخواست
+    // ذخیره ارزیابی تخصصی و اولویت
     const consultations = ConsultationStorage.getAll();
 
     const index = consultations.findIndex(item =>
@@ -141,7 +387,7 @@ replyForm.addEventListener("submit", function (event) {
 
     FloraStorage.set("floraConsultations", consultations);
 
-    alert("ارزیابی و پاسخ کارشناس با موفقیت ثبت شد.");
+    alert("ارزیابی، پاسخ و محصولات پیشنهادی با موفقیت ثبت شدند 🌸");
 
     window.location.href = "dashboard.html";
 });

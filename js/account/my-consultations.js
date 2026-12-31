@@ -69,6 +69,65 @@ function escapeHTML(value) {
     });
 }
 
+function renderSuggestedProducts(products) {
+
+    if (!Array.isArray(products) || products.length === 0) {
+        return `
+            <div class="suggested-products">
+                <h3>محصولات پیشنهادی کارشناس</h3>
+                <p>برای این درخواست محصولی پیشنهاد نشده است.</p>
+            </div>
+        `;
+    }
+
+    return `
+        <div class="suggested-products">
+
+            <h3>محصولات پیشنهادی کارشناس</h3>
+
+            <div class="suggested-products-list">
+
+                ${products.map(product => {
+
+                    const name = product.name || "محصول بدون نام";
+                    const image = product.image || "🧴";
+                    const description = product.description || "";
+                    const price = Number(product.price);
+
+                    return `
+                        <div class="suggested-product-card">
+
+                            <div class="suggested-product-image">
+                                ${escapeHTML(image)}
+                            </div>
+
+                            <div class="suggested-product-info">
+
+                                <h4>${escapeHTML(name)}</h4>
+
+                                <p>${escapeHTML(description)}</p>
+
+                                ${
+                                    Number.isFinite(price)
+                                    ? `<span class="suggested-product-price">
+                                        ${price.toLocaleString("fa-IR")} تومان
+                                       </span>`
+                                    : ""
+                                }
+
+                            </div>
+
+                        </div>
+                    `;
+
+                }).join("")}
+
+            </div>
+
+        </div>
+    `;
+}
+
 // دریافت درخواست‌های مشتری واردشده
 function getMyConsultations() {
     return ConsultationStorage.getByUser(currentUserId)
@@ -76,6 +135,7 @@ function getMyConsultations() {
 }
 
 // نمایش هر درخواست
+
 function renderConsultation(consultation) {
 
     const hasAnswer = consultation.status === "answered" ||
@@ -155,14 +215,16 @@ function renderConsultation(consultation) {
                             ${escapeHTML(consultation.expertResponse || "پاسخی ثبت نشده است.")}
                         </p>
 
+                        ${renderSuggestedProducts(consultation.suggestedProducts)}
+
                         <p>
                             <strong>تاریخ پاسخ:</strong>
                             ${escapeHTML(formatDate(consultation.answeredAt))}
                         </p>
-                        
+
                         <a href="conversation.html?id=${encodeURIComponent(consultation.id)}">
-    پیگیری مکالمه
-</a>
+                            پیگیری مکالمه
+                        </a>
 
                     </div>
                 `
@@ -179,6 +241,7 @@ function renderConsultation(consultation) {
         </article>
     `;
 }
+
 
 // نمایش درخواست‌ها
 function loadConsultations() {

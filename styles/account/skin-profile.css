@@ -1,0 +1,1032 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+/* =========================
+   تنظیمات عمومی
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:root {
+    --pink-light: #F9E5E9;
+    --pink: #E9A9B9;
+    --pink-dark: #C85F82;
+    --green-light: #DCE6D8;
+    --green: #71866B;
+    --green-dark: #344B3C;
+    --white: #FFFFFF;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    direction: rtl;
+    min-height: 100vh;
+    color: var(--green-dark);
+
+    background:
+        radial-gradient(circle at 5% 10%, rgba(233,169,185,.25), transparent 30%),
+        radial-gradient(circle at 95% 85%, rgba(113,134,107,.20), transparent 35%),
+        linear-gradient(135deg, #FAF3F4, #F8F7F2, #EDF2EA);
+}
+
+/* =========================
+   هدر و منو
+========================= */
+
+.flora-header {
+    width: 100%;
+    min-height: 78px;
+    padding: 15px 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    background: rgba(255,255,255,.78);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(233,169,185,.25);
+
+    box-shadow: 0 5px 20px rgba(52,75,60,.04);
+}
+
+.flora-logo {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: var(--green-dark);
+    text-decoration: none;
+}
+
+.flora-header nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.flora-header nav a {
+    text-decoration: none;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 600;
+    transition: .25s ease;
+}
+
+.flora-header nav a:hover,
+.flora-header nav a[aria-current="page"] {
+    color: var(--pink-dark);
+}
+
+/* =========================
+   محدوده اصلی
+========================= */
+
+.skin-discovery {
+    width: 100%;
+    max-width: 1120px;
+    margin: 45px auto;
+    padding: 0 22px;
+}
+
+/* =========================
+   بخش معرفی
+========================= */
+
+.skin-hero {
+    min-height: 340px;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    overflow: hidden;
+
+    border-radius: 27px;
+    margin-bottom: 30px;
+
+    background: linear-gradient(125deg, #F9E5E9, #FFFFFF 65%, #DCE6D8);
+
+    border: 1px solid rgba(255,255,255,.9);
+
+    box-shadow: 0 15px 40px rgba(52,75,60,.08);
+}
+
+.hero-content {
+    padding: 48px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.eyebrow {
+    color: var(--pink-dark);
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 {
+    font-size: clamp(25px, 3vw, 36px);
+    line-height: 1.8;
+    font-weight: 800;
+    color: var(--green-dark);
+    margin-bottom: 13px;
+}
+
+.hero-content > p {
+    max-width: 530px;
+    font-size: 14px;
+    line-height: 2.3;
+    color: #718071;
+}
+
+.hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.hero-meta span {
+    padding: 8px 13px;
+    border-radius: 30px;
+
+    background: rgba(255,255,255,.8);
+    border: 1px solid rgba(200,95,130,.15);
+
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* تصویر تزئینی Hero */
+
+.hero-visual {
+    position: relative;
+    min-height: 300px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 50% 40%, rgba(255,255,255,.9) 0 12%, transparent 13%),
+        radial-gradient(ellipse at 50% 45%, rgba(200,95,130,.28), transparent 50%),
+        linear-gradient(145deg, #DCE6D8, #E9A9B9);
+}
+
+.hero-visual::before {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 260px;
+    border-radius: 50% 50% 45% 45%;
+    background: linear-gradient(145deg, rgba(255,255,255,.75), rgba(255,255,255,.12));
+    border: 1px solid rgba(255,255,255,.6);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-12deg);
+    box-shadow: 0 20px 45px rgba(52,75,60,.12);
+}
+
+.hero-visual::after {
+    content: "FLORA";
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: Georgia, serif;
+    font-size: 35px;
+    letter-spacing: 5px;
+    font-weight: bold;
+    color: var(--green-dark);
+}
+
+.visual-caption {
+    position: absolute;
+    bottom: 22px;
+    left: 22px;
+    right: 22px;
+    display: flex;
+    justify-content: space-between;
+    font-family: Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--green-dark);
+    z-index: 2;
+}
+
+/* =========================
+   کارت آزمون
+========================= */
+
+.skin-quiz {
+    padding: 35px;
+    border-radius: 25px;
+
+    background: rgba(255,255,255,.82);
+    backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255,255,255,.9);
+
+    box-shadow: 0 15px 40px rgba(52,75,60,.07);
+}
+
+/* =========================
+   نوار پیشرفت
+========================= */
+
+.quiz-topbar {
+    margin-bottom: 35px;
+}
+
+.quiz-progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+#progressPercent {
+    color: var(--pink-dark);
+}
+
+.progress-track {
+    height: 9px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #F1E9E9;
+}
+
+.progress-fill {
+    width: 20%;
+    height: 100%;
+    border-radius: inherit;
+
+    background: linear-gradient(90deg, var(--pink-dark), var(--pink));
+    transition: width .4s ease;
+}
+
+/* =========================
+   مراحل آزمون
+========================= */
+
+.quiz-step {
+    animation: stepFade .35s ease;
+}
+
+@keyframes stepFade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.step-eyebrow {
+    display: inline-block;
+    margin-bottom: 13px;
+
+    font-family: Georgia, serif;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    color: var(--pink-dark);
+}
+
+.quiz-step h2,
+.quiz-result h2 {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--green-dark);
+    margin-bottom: 12px;
+}
+
+.step-description {
+    font-size: 13px;
+    line-height: 2.2;
+    color: #829083;
+    margin-bottom: 27px;
+}
+
+/* =========================
+   کارت‌های انتخابی
+========================= */
+
+.choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.choice-card {
+    position: relative;
+    min-width: 0;
+    min-height: 95px;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 17px;
+
+    border: 1px solid #EDE4E6;
+    border-radius: 15px;
+
+    background: #FFFEFE;
+    cursor: pointer;
+
+    transition: .25s ease;
+}
+
+.choice-card:hover {
+    border-color: var(--pink);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(200,95,130,.08);
+}
+
+.choice-card:has(input:checked) {
+    border-color: var(--pink-dark);
+    background: #FFF6F8;
+    box-shadow: 0 0 0 2px rgba(200,95,130,.08);
+}
+
+/* ورودی‌های مخفی اما قابل دسترسی */
+
+.choice-card input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.choice-card:has(input:focus-visible) {
+    outline: 3px solid rgba(200,95,130,.35);
+    outline-offset: 3px;
+}
+
+/* تصویرهای نوع پوست */
+
+.choice-image {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+
+    border-radius: 14px;
+    background: linear-gradient(135deg, #F9E5E9, #DCE6D8);
+}
+
+.skin-normal {
+    background: linear-gradient(135deg, #E9D6C7, #F9E5E9);
+}
+
+.skin-dry {
+    background: linear-gradient(135deg, #E9CBA9, #F9E5E9);
+}
+
+.skin-oily {
+    background: linear-gradient(135deg, #DCE6D8, #AFC5A8);
+}
+
+.skin-combination {
+    background: linear-gradient(135deg, #E9A9B9, #DCE6D8);
+}
+
+.skin-sensitive {
+    background: linear-gradient(135deg, #F9D5D8, #E9A9B9);
+}
+
+/* محتوای کارت */
+
+.choice-content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.choice-content strong {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green-dark);
+}
+
+.choice-content small {
+    font-size: 11px;
+    line-height: 1.8;
+    color: #929A91;
+}
+
+/* شماره دغدغه‌ها */
+
+.choice-icon,
+.goal-symbol {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: var(--pink-light);
+    color: var(--pink-dark);
+
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* نماد اهداف */
+
+.goal-symbol {
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-size: 16px;
+}
+
+/* =========================
+   بخش‌های سؤال
+========================= */
+
+.question-block {
+    margin-top: 28px;
+}
+
+.question-block h3 {
+    margin-bottom: 16px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--green-dark);
+}
+
+/* گزینه‌های عمودی */
+
+.stacked-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.stacked-choices .choice-card {
+    min-height: 72px;
+}
+
+/* گزینه‌های کوچک */
+
+.compact-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+}
+
+.compact-choices label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 12px 15px;
+
+    border: 1px solid #EDE4E6;
+    border-radius: 11px;
+
+    background: #FFFEFE;
+    color: var(--green-dark);
+
+    font-size: 12px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.compact-choices label:has(input:checked) {
+    background: #FFF3F6;
+    border-color: var(--pink-dark);
+    color: var(--pink-dark);
+}
+
+.compact-choices input {
+    accent-color: var(--pink-dark);
+}
+
+/* توضیحات متنی */
+
+.question-block > label {
+    display: block;
+    margin: 15px 0 9px;
+
+    color: var(--green-dark);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.question-block textarea {
+    width: 100%;
+    min-height: 90px;
+    padding: 13px;
+
+    border: 1px solid #E8DDE0;
+    border-radius: 12px;
+
+    background: #FFFEFE;
+
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 2;
+
+    color: var(--green-dark);
+    outline: none;
+    resize: vertical;
+
+    transition: .25s ease;
+}
+
+.question-block textarea:focus {
+    border-color: var(--pink-dark);
+    box-shadow: 0 0 0 3px rgba(200,95,130,.1);
+}
+
+/* =========================
+   دکمه‌های مراحل
+========================= */
+
+.quiz-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-top: 35px;
+    padding-top: 25px;
+
+    border-top: 1px solid #F0E8EA;
+}
+
+.quiz-navigation button,
+#saveSkinProfile {
+    min-width: 140px;
+    height: 46px;
+    padding: 0 22px;
+
+    border: none;
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+#previousStep {
+    color: var(--green);
+    background: var(--green-light);
+}
+
+#nextStep,
+#saveSkinProfile {
+    color: white;
+    background: linear-gradient(135deg, var(--pink-dark), var(--pink));
+    box-shadow: 0 6px 15px rgba(200,95,130,.16);
+}
+
+.quiz-navigation button:hover:not(:disabled),
+#saveSkinProfile:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(200,95,130,.2);
+}
+
+.quiz-navigation button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+/* =========================
+   صفحه نتیجه
+========================= */
+
+.quiz-result {
+    padding: 25px;
+    border-radius: 18px;
+
+    background: linear-gradient(135deg, #FFF7F8, #F1F5EF);
+    border: 1px solid #EEDCE2;
+    text-align: center;
+}
+
+.result-eyebrow {
+    display: block;
+    margin-bottom: 15px;
+
+    font-family: Georgia, serif;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: var(--pink-dark);
+}
+
+.quiz-result > p {
+    font-size: 13px;
+    line-height: 2.2;
+    color: var(--green);
+    margin-bottom: 22px;
+}
+
+#skinResultSummary {
+    margin: 20px 0;
+    text-align: right;
+    line-height: 2;
+}
+
+#skinResultSummary > * {
+    margin-bottom: 10px;
+}
+
+#saveSkinProfile {
+    margin-top: 15px;
+}
+
+/* =========================
+   توضیح پایانی
+========================= */
+
+.skin-disclaimer {
+    margin-top: 25px;
+    padding: 17px 22px;
+
+    border-radius: 13px;
+    border-right: 4px solid var(--green);
+
+    background: rgba(220,230,216,.55);
+
+    color: var(--green-dark);
+    font-size: 12px;
+    line-height: 2.1;
+}
+
+/* =========================
+   فوتر
+========================= */
+
+.flora-footer {
+    padding: 30px 20px;
+    margin-top: 40px;
+
+    text-align: center;
+
+    background: rgba(255,255,255,.65);
+    border-top: 1px solid rgba(233,169,185,.2);
+}
+
+.flora-footer p {
+    font-family: Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--green-dark);
+    margin-bottom: 12px;
+}
+
+.flora-footer a {
+    color: var(--pink-dark);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =========================
+   تبلت
+========================= */
+
+@media (max-width: 800px) {
+
+    .skin-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-visual {
+        min-height: 210px;
+    }
+
+    .hero-content {
+        padding: 35px 28px;
+    }
+
+    .skin-quiz {
+        padding: 27px 22px;
+    }
+
+    .flora-header {
+        padding: 15px 25px;
+    }
+
+    .flora-header nav {
+        gap: 15px;
+    }
+}
+
+/* =========================
+   موبایل
+========================= */
+
+@media (max-width: 550px) {
+
+    .flora-header {
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .flora-header nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 17px;
+    }
+
+    .flora-header nav a {
+        font-size: 11px;
+    }
+
+    .skin-discovery {
+        margin: 25px auto;
+        padding: 0 13px;
+    }
+
+    .hero-content {
+        padding: 28px 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 24px;
+    }
+
+    .hero-content > p {
+        font-size: 12px;
+    }
+
+    .hero-meta {
+        gap: 7px;
+    }
+
+    .hero-meta span {
+        font-size: 10px;
+    }
+
+    .skin-quiz {
+        padding: 22px 15px;
+        border-radius: 18px;
+    }
+
+    .quiz-step h2,
+    .quiz-result h2 {
+        font-size: 19px;
+    }
+
+    .choice-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .choice-card {
+        min-height: 80px;
+        padding: 13px;
+    }
+
+    .quiz-navigation button,
+    #saveSkinProfile {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .compact-choices label {
+        padding: 10px 12px;
+    }
+}
+
+/* =================================
+   FLORA - BEAUTY SKIN PROFILE RESULT
+================================= */
+
+.quiz-result {
+    padding: 35px;
+    border: 1px solid rgba(233, 169, 185, .35);
+    border-radius: 24px;
+    background:
+        radial-gradient(circle at top left, rgba(233,169,185,.16), transparent 35%),
+        linear-gradient(145deg, #FFFFFF, #F9F7F4);
+    box-shadow: 0 15px 40px rgba(52,75,60,.07);
+    text-align: right;
+}
+
+.result-eyebrow {
+    display: inline-block;
+    padding: 8px 13px;
+    border-radius: 30px;
+    background: #F9E5E9;
+    color: #C85F82;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.quiz-result h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.quiz-result > p {
+    margin-bottom: 25px;
+    color: #71866B;
+}
+
+/* چیدمان کارت‌های اطلاعات */
+
+#skinResultSummary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 25px 0;
+    text-align: right;
+}
+
+/* کارت اطلاعات */
+
+#skinResultSummary .result-item {
+    position: relative;
+    min-width: 0;
+    min-height: 105px;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+
+    background: #FFFFFF;
+    border: 1px solid #EEE5E7;
+    border-radius: 16px;
+
+    box-shadow: 0 5px 15px rgba(52,75,60,.035);
+    transition: .25s ease;
+}
+
+#skinResultSummary .result-item:hover {
+    transform: translateY(-3px);
+    border-color: #E9A9B9;
+    box-shadow: 0 9px 22px rgba(200,95,130,.09);
+}
+
+/* عنوان اطلاعات */
+
+#skinResultSummary .result-item strong {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #71866B;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* نشان تزئینی کنار عنوان */
+
+#skinResultSummary .result-item strong::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #E9A9B9;
+    box-shadow: 0 0 0 4px #F9E5E9;
+}
+
+/* مقدار اطلاعات */
+
+#skinResultSummary .result-item p {
+    color: #344B3C;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 2.1;
+    overflow-wrap: anywhere;
+}
+
+/* کارت شاخص نوع پوست */
+
+#skinResultSummary .result-item:first-child {
+    grid-column: 1 / -1;
+    min-height: 130px;
+    padding: 25px;
+
+    background: linear-gradient(120deg, #F9E5E9, #FFFFFF 70%);
+    border-color: #E9A9B9;
+}
+
+#skinResultSummary .result-item:first-child strong {
+    color: #C85F82;
+    font-size: 13px;
+}
+
+#skinResultSummary .result-item:first-child p {
+    font-size: 21px;
+    font-weight: 800;
+    color: #344B3C;
+}
+
+/* توضیحات طولانی */
+
+#skinResultSummary .result-item:nth-child(9),
+#skinResultSummary .result-item:nth-child(10) {
+    grid-column: 1 / -1;
+    min-height: 85px;
+    background: #F8FAF6;
+}
+
+/* دکمه ویرایش */
+
+#editSkinProfile {
+    min-width: 145px;
+    height: 48px;
+    padding: 0 20px;
+
+    border: 1px solid #71866B;
+    border-radius: 12px;
+
+    background: #FFFFFF;
+    color: #71866B;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+#editSkinProfile:hover {
+    background: #DCE6D8;
+    transform: translateY(-2px);
+}
+
+/* دکمه ذخیره */
+
+#saveSkinProfile {
+    min-width: 180px;
+    height: 48px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* دکمه‌ها */
+
+.quiz-result #editSkinProfile,
+.quiz-result #saveSkinProfile {
+    margin-top: 10px;
+    vertical-align: middle;
+}
+
+/* نمایش موبایل */
+
+@media (max-width: 600px) {
+
+    .quiz-result {
+        padding: 22px 15px;
+    }
+
+    .quiz-result h2 {
+        font-size: 20px;
+    }
+
+    #skinResultSummary {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    #skinResultSummary .result-item:first-child,
+    #skinResultSummary .result-item:nth-child(9),
+    #skinResultSummary .result-item:nth-child(10) {
+        grid-column: auto;
+    }
+
+    #skinResultSummary .result-item {
+        min-height: 85px;
+        padding: 16px;
+    }
+
+    #editSkinProfile,
+    #saveSkinProfile {
+        width: 100%;
+        margin: 8px 0;
+    }
+}

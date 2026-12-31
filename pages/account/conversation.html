@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>پیگیری مکالمه | فلورا</title>
+    <link rel="stylesheet" href="../../styles/account/conversation.css">
 </head>
 <body>
 
@@ -19,39 +20,57 @@
             <p>در حال دریافت اطلاعات درخواست...</p>
         </section>
 
-        <section class="conversation-section">
+        
 
-            <h2>تاریخچه مکالمه</h2>
+<section class="conversation-section">
 
-            <div id="messagesList">
-                <p>در حال دریافت پیام‌ها...</p>
-            </div>
+    <h2>تاریخچه مکالمه</h2>
 
-        </section>
+    <div id="messagesList">
+        <p>در حال دریافت پیام‌ها...</p>
+    </div>
 
-        <section id="sendMessageSection">
+    <section id="sendMessageSection">
 
-            <h2>ارسال پیام جدید</h2>
+        <h2>ارسال پیام جدید</h2>
 
-            <form id="messageForm">
+        <form id="messageForm">
 
-                <label for="messageInput">متن پیام شما:</label>
+            <div class="chat-input-wrapper">
 
                 <textarea
                     id="messageInput"
-                    rows="4"
+                    rows="2"
                     placeholder="پیام خود را بنویسید..."
                     required
                 ></textarea>
 
-                <button type="submit">
-                    ارسال پیام
+                <button
+                    type="submit"
+                    id="sendMessageButton"
+                    disabled
+                    aria-label="ارسال پیام"
+                >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 20L21 12L3 4L3 10L16 12L3 14V20Z"/>
+                    </svg>
                 </button>
 
-            </form>
+            </div>
 
-        </section>
+            <p class="chat-hint">
+                برای ارسال پیام Enter و برای خط جدید Shift + Enter را بزنید.
+            </p>
 
+        </form>
+
+    </section>
+
+</section>
+
+
+
+      
         <footer>
             <a href="my-consultations.html">
                 بازگشت به درخواست‌های مشاوره من

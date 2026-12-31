@@ -1,0 +1,330 @@
+/* =========================
+   تنظیمات عمومی
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    direction: rtl;
+    background: #f4f7f1;
+    color: #344b3c;
+    line-height: 1.9;
+    min-height: 100vh;
+}
+
+/* =========================
+   هدر داشبورد
+========================= */
+
+header {
+    background: linear-gradient(135deg, #344b3c, #71866b);
+    color: #ffffff;
+    padding: 35px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    box-shadow: 0 8px 25px rgba(52, 75, 60, 0.15);
+}
+
+header h1 {
+    font-size: 27px;
+    margin-bottom: 5px;
+}
+
+header p {
+    color: #e7eee3;
+    font-size: 14px;
+}
+
+#expertLogout {
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: #f9e5e9;
+    color: #a74767;
+    padding: 11px 22px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+#expertLogout:hover {
+    background: #e9a9b9;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* =========================
+   محتوای اصلی
+========================= */
+
+main {
+    width: min(1200px, 92%);
+    margin: 40px auto;
+}
+
+main section {
+    margin-bottom: 45px;
+}
+
+main section h2 {
+    font-size: 21px;
+    color: #344b3c;
+    margin-bottom: 22px;
+    padding-right: 13px;
+    border-right: 4px solid #c85f82;
+}
+
+/* =========================
+   کارت‌های آمار
+========================= */
+
+#consultationStatistics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+#consultationStatistics > div {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(113, 134, 107, 0.13);
+    border-radius: 20px;
+    padding: 25px 15px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(52, 75, 60, 0.07);
+    transition: 0.25s ease;
+}
+
+#consultationStatistics > div:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 13px 30px rgba(52, 75, 60, 0.12);
+}
+
+#consultationStatistics h3 {
+    font-size: 14px;
+    color: #71866b;
+    margin-bottom: 12px;
+}
+
+#consultationStatistics p {
+    font-size: 30px;
+    font-weight: bold;
+    color: #344b3c;
+}
+
+/* رنگ عددهای آماری */
+
+#totalRequests {
+    color: #344b3c;
+}
+
+#pendingRequests {
+    color: #c85f82;
+}
+
+#reviewingRequests {
+    color: #71866b;
+}
+
+#answeredRequests {
+    color: #4d9270;
+}
+
+/* =========================
+   فهرست درخواست‌ها
+========================= */
+
+#consultationList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+#consultationList > p {
+    grid-column: 1 / -1;
+    background: #ffffff;
+    padding: 30px;
+    text-align: center;
+    border-radius: 18px;
+    color: #71866b;
+    box-shadow: 0 6px 20px rgba(52, 75, 60, 0.06);
+}
+
+.consultation-card {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(113, 134, 107, 0.15);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 8px 25px rgba(52, 75, 60, 0.07);
+    transition: 0.25s ease;
+    min-width: 0;
+}
+
+.consultation-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(52, 75, 60, 0.12);
+}
+
+.consultation-card h3 {
+    color: #344b3c;
+    font-size: 18px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #e9a9b9;
+}
+
+.consultation-card p {
+    font-size: 13px;
+    color: #59685a;
+    margin-bottom: 11px;
+    overflow-wrap: anywhere;
+}
+
+.consultation-card p strong {
+    color: #344b3c;
+}
+
+/* =========================
+   دکمه‌های کارت درخواست
+========================= */
+
+.consultation-card a {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.consultation-card button {
+    border: none;
+    border-radius: 11px;
+    padding: 10px 15px;
+    margin-top: 12px;
+    margin-left: 6px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s ease;
+    line-height: 1.8;
+}
+
+.consultation-card a:first-of-type button {
+    background: #71866b;
+    color: #ffffff;
+}
+
+.consultation-card a:first-of-type button:hover {
+    background: #344b3c;
+    transform: translateY(-2px);
+}
+
+.start-review-btn {
+    background: #f9e5e9;
+    color: #a74767;
+    border: 1px solid #e9a9b9 !important;
+}
+
+.start-review-btn:hover {
+    background: #e9a9b9;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.consultation-card a:last-of-type button {
+    background: #e9a9b9;
+    color: #ffffff;
+}
+
+.consultation-card a:last-of-type button:hover {
+    background: #c85f82;
+    transform: translateY(-2px);
+}
+
+/* جداکننده تولیدشده توسط جاوااسکریپت */
+
+#consultationList > hr {
+    display: none;
+}
+
+/* =========================
+   فوتر
+========================= */
+
+footer {
+    margin-top: 60px;
+    padding: 22px;
+    text-align: center;
+    background: #344b3c;
+    color: #e7eee3;
+    font-size: 12px;
+}
+
+/* =========================
+   واکنش‌گرایی
+========================= */
+
+@media (max-width: 850px) {
+    #consultationStatistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #consultationList {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    header {
+        padding: 25px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    main {
+        width: 92%;
+        margin: 28px auto;
+    }
+
+    main section h2 {
+        font-size: 18px;
+    }
+
+    #consultationStatistics {
+        gap: 12px;
+    }
+
+    #consultationStatistics > div {
+        padding: 20px 10px;
+    }
+
+    #consultationStatistics h3 {
+        font-size: 12px;
+    }
+
+    #consultationStatistics p {
+        font-size: 25px;
+    }
+
+    .consultation-card {
+        padding: 18px;
+    }
+
+    .consultation-card button {
+        width: 100%;
+        margin: 7px 0 0;
+    }
+
+    .consultation-card a {
+        display: block;
+    }
+}

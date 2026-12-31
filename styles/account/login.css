@@ -1,0 +1,224 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --flora-pink-light: #F9E5E9;
+    --flora-pink: #E9A9B9;
+    --flora-pink-dark: #C85F82;
+    --flora-green-light: #DCE6D8;
+    --flora-green: #71866B;
+    --flora-green-dark: #344B3C;
+    --flora-white: #FFFFFF;
+    --flora-text: #344B3C;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    color: var(--flora-text);
+    background:
+        radial-gradient(circle at 10% 15%, #F9E5E9 0, transparent 30%),
+        radial-gradient(circle at 90% 85%, #DCE6D8 0, transparent 35%),
+        #F8FAF6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Header */
+
+header {
+    width: 100%;
+    text-align: center;
+    padding: 45px 20px 20px;
+}
+
+header h1 {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--flora-green-dark);
+    letter-spacing: -1px;
+}
+
+header p {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #849080;
+}
+
+/* Main */
+
+main {
+    width: 100%;
+    max-width: 480px;
+    padding: 20px;
+    margin: 20px auto 45px;
+}
+
+main section {
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 28px;
+    padding: 42px 35px;
+    box-shadow: 0 18px 55px rgba(52, 75, 60, 0.09);
+    backdrop-filter: blur(15px);
+}
+
+section h2 {
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    text-align: center;
+    color: var(--flora-green-dark);
+}
+
+/* Form */
+
+#loginForm > div:not(:nth-child(3)) {
+    margin-bottom: 23px;
+}
+
+#loginForm div label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+#loginForm input[type="text"],
+#loginForm input[type="password"] {
+    width: 100%;
+    height: 53px;
+    padding: 0 16px;
+    border: 1px solid #E5EAE2;
+    border-radius: 13px;
+    background: #FAFCF9;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--flora-text);
+    outline: none;
+    transition: 0.25s ease;
+}
+
+#loginForm input:focus {
+    border-color: var(--flora-green);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(113, 134, 107, 0.10);
+}
+
+#loginForm input::placeholder {
+    color: #ADB6AA;
+    font-size: 12px;
+}
+
+/* Remember me */
+
+#loginForm div:nth-child(3) {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 5px 0 25px;
+}
+
+#loginForm div:nth-child(3) input {
+    accent-color: var(--flora-green);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+#loginForm div:nth-child(3) label {
+    display: inline;
+    margin: 0;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* Login button */
+
+#loginForm button {
+    width: 100%;
+    height: 53px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #E9A9B9, #C85F82);
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(200, 95, 130, 0.22);
+    transition: 0.25s ease;
+}
+
+#loginForm button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(200, 95, 130, 0.30);
+}
+
+#loginForm button:active {
+    transform: scale(0.98);
+}
+
+/* Register link */
+
+section > p {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 13px;
+    color: #849080;
+}
+
+section > p a {
+    color: var(--flora-pink-dark);
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+section > p a:hover {
+    color: var(--flora-green-dark);
+}
+
+/* Footer */
+
+footer {
+    margin-top: auto;
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+    font-size: 11px;
+    color: #9AA497;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+    header {
+        padding-top: 35px;
+    }
+
+    header h1 {
+        font-size: 29px;
+    }
+
+    main {
+        padding: 12px 18px;
+        margin-top: 10px;
+    }
+
+    main section {
+        padding: 32px 22px;
+        border-radius: 22px;
+    }
+
+    section h2 {
+        font-size: 20px;
+    }
+}
