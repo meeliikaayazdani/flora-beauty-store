@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تکمیل سفارش | Flora</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container nav">
+        <h1 class="logo">Flora<span>✿</span></h1>
+        <nav>
+            <a href="index.html">خانه</a>
+            <a href="products.html">محصولات</a>
+            <a href="cart.html">سبد خرید</a>
+            <a href="orders.html">سفارش‌های من</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <section class="page-title">
+        <h2>تکمیل سفارش 🌷</h2>
+        <p>فقط چند قدم تا خرید شما باقی مانده است.</p>
+    </section>
+
+    <form class="checkout-form" id="checkoutForm">
+
+        <h3>اطلاعات تحویل سفارش</h3>
+
+        <label>نام و نام خانوادگی</label>
+        <input type="text" id="customerName" required>
+
+        <label>شماره تماس</label>
+        <input type="tel" id="customerPhone" required pattern="09[0-9]{9}" placeholder="09123456789">
+
+        <label>استان</label>
+        <input type="text" id="province" required>
+
+        <label>شهر</label>
+        <input type="text" id="city" required>
+
+        <label>آدرس کامل</label>
+        <textarea id="address" required rows="4"></textarea>
+
+        <label>کد پستی</label>
+        <input type="text" id="postalCode" required pattern="[0-9]{10}">
+
+        <h3>روش پرداخت</h3>
+
+        <label class="payment-option">
+            <input type="radio" name="payment" value="online" checked>
+            پرداخت اینترنتی
+        </label>
+
+        <label class="payment-option">
+            <input type="radio" name="payment" value="cash">
+            پرداخت در محل
+        </label>
+
+        <div class="checkout-total">
+            مبلغ سفارش:
+            <strong id="checkoutTotal">۰ تومان</strong>
+        </div>
+
+        <button type="submit" class="checkout-submit">
+            ثبت سفارش
+        </button>
+
+    </form>
+</main>
+
+<script src="js/script.js"></script>
+</body>
+</html>

@@ -5,25 +5,33 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const profileForm = document.getElementById("profileForm");
 
-    // بررسی وضعیت ورود
-    if (sessionStorage.getItem("floraLoggedIn") !== "true") {
+    // =========================
+    // بررسی وضعیت ورود مشتری
+    // =========================
+
+    if (localStorage.getItem("floraLoggedIn") !== "true") {
+
         alert("برای مشاهده پروفایل ابتدا وارد حساب کاربری شوید.");
         window.location.href = "login.html";
         return;
     }
 
     // دریافت شناسه کاربر واردشده
-    const currentUserId = sessionStorage.getItem("floraCurrentUserId");
+    const currentUserId = localStorage.getItem("floraCurrentUserId");
 
-    // دریافت لیست کاربران
-    const users = FloraStorage.getUsers();
+    // دریافت کاربران
+    let users = FloraStorage.getUsers();
 
     // پیدا کردن کاربر فعلی
-    const user = users.find(item =>
+    let user = users.find(item =>
         String(item.id) === currentUserId
     );
 
     if (!user) {
+
+        localStorage.removeItem("floraLoggedIn");
+        localStorage.removeItem("floraCurrentUserId");
+
         sessionStorage.removeItem("floraLoggedIn");
         sessionStorage.removeItem("floraCurrentUserId");
 
@@ -32,7 +40,10 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
+    // =========================
     // نمایش اطلاعات کاربر
+    // =========================
+
     document.getElementById("firstName").value = user.firstName || "";
     document.getElementById("lastName").value = user.lastName || "";
     document.getElementById("email").value = user.email || "";
@@ -40,52 +51,69 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("birthDate").value = user.birthDate || "";
     document.getElementById("gender").value = user.gender || "";
 
+
+    // =========================
     // ذخیره تغییرات پروفایل
-    profileForm.addEventListener("submit", function (event) {
+    // =========================
 
-        event.preventDefault();
+    if (profileForm) {
 
-        const updatedUser = {
-            ...user,
-            firstName: document.getElementById("firstName").value.trim(),
-            lastName: document.getElementById("lastName").value.trim(),
-            email: document.getElementById("email").value.trim().toLowerCase(),
-            phone: document.getElementById("phone").value.trim(),
-            birthDate: document.getElementById("birthDate").value,
-            gender: document.getElementById("gender").value
-        };
+        profileForm.addEventListener("submit", function (event) {
 
-        if (!/^09[0-9]{9}$/.test(updatedUser.phone)) {
-            alert("شماره موبایل معتبر نیست.");
-            return;
-        }
+            event.preventDefault();
 
-        // جلوگیری از ایمیل یا شماره موبایل تکراری
-        const duplicateUser = users.find(item =>
-            item.id !== user.id &&
-            (
-                item.email === updatedUser.email ||
-                item.phone === updatedUser.phone
-            )
-        );
+            const updatedUser = {
+                ...user,
+                firstName: document.getElementById("firstName").value.trim(),
+                lastName: document.getElementById("lastName").value.trim(),
+                email: document.getElementById("email").value.trim().toLowerCase(),
+                phone: document.getElementById("phone").value.trim(),
+                birthDate: document.getElementById("birthDate").value,
+                gender: document.getElementById("gender").value
+            };
 
-        if (duplicateUser) {
-            alert("این ایمیل یا شماره موبایل متعلق به حساب دیگری است.");
-            return;
-        }
+            if (!/^09[0-9]{9}$/.test(updatedUser.phone)) {
+                alert("شماره موبایل معتبر نیست.");
+                return;
+            }
 
-        // جایگزینی اطلاعات کاربر در آرایه
-        const updatedUsers = users.map(item =>
-            item.id === user.id ? updatedUser : item
-        );
+            // دریافت آخرین اطلاعات کاربران
+            users = FloraStorage.getUsers();
 
-        FloraStorage.set("floraUsers", updatedUsers);
+            // جلوگیری از ایمیل یا شماره موبایل تکراری
+            const duplicateUser = users.find(item =>
+                String(item.id) !== currentUserId &&
+                (
+                    item.email === updatedUser.email ||
+                    item.phone === updatedUser.phone
+                )
+            );
 
-        alert("اطلاعات پروفایل با موفقیت به‌روزرسانی شد.");
+            if (duplicateUser) {
+                alert("این ایمیل یا شماره موبایل متعلق به حساب دیگری است.");
+                return;
+            }
 
-    });
+            // به‌روزرسانی اطلاعات کاربر
+            const updatedUsers = users.map(item =>
+                String(item.id) === currentUserId ? updatedUser : item
+            );
 
-    // خروج از حساب
+            FloraStorage.set("floraUsers", updatedUsers);
+
+            // به‌روزرسانی اطلاعات کاربر فعلی
+            user = updatedUser;
+
+            alert("اطلاعات پروفایل با موفقیت به‌روزرسانی شد.");
+
+        });
+    }
+
+
+    // =========================
+    // خروج از حساب کاربری
+    // =========================
+
     const logoutButton = document.getElementById("logoutButton");
 
     if (logoutButton) {
@@ -98,12 +126,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (confirmLogout) {
 
+                // پاک کردن وضعیت ورود مشتری
+                localStorage.removeItem("floraLoggedIn");
+                localStorage.removeItem("floraCurrentUserId");
+
+                // پاک کردن اطلاعات ورود قدیمی
                 sessionStorage.removeItem("floraLoggedIn");
                 sessionStorage.removeItem("floraCurrentUserId");
 
                 alert("با موفقیت از حساب کاربری خارج شدید.");
 
-                window.location.href = "login.html";
+                // بازگشت به صفحه اصلی فلورا
+                window.location.href = "../../home.html";
             }
         });
     }

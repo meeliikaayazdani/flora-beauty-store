@@ -1,485 +1,275 @@
 ﻿<!DOCTYPE html>
-<html>
-  <head>
-    <title>products</title>
-    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-    <meta http-equiv="content-type" content="text/html; charset=utf-8"/>
-    <link href="resources/css/axure_rp_page.css" type="text/css" rel="stylesheet"/>
-    <link href="data/styles.css" type="text/css" rel="stylesheet"/>
-    <link href="files/products/styles.css" type="text/css" rel="stylesheet"/>
-    <script src="resources/scripts/jquery-3.2.1.min.js"></script>
-    <script src="resources/scripts/axure/axQuery.js"></script>
-    <script src="resources/scripts/axure/globals.js"></script>
-    <script src="resources/scripts/axutils.js"></script>
-    <script src="resources/scripts/axure/annotation.js"></script>
-    <script src="resources/scripts/axure/axQuery.std.js"></script>
-    <script src="resources/scripts/axure/doc.js"></script>
-    <script src="resources/scripts/messagecenter.js"></script>
-    <script src="resources/scripts/axure/events.js"></script>
-    <script src="resources/scripts/axure/recording.js"></script>
-    <script src="resources/scripts/axure/action.js"></script>
-    <script src="resources/scripts/axure/expr.js"></script>
-    <script src="resources/scripts/axure/geometry.js"></script>
-    <script src="resources/scripts/axure/flyout.js"></script>
-    <script src="resources/scripts/axure/model.js"></script>
-    <script src="resources/scripts/axure/repeater.js"></script>
-    <script src="resources/scripts/axure/sto.js"></script>
-    <script src="resources/scripts/axure/utils.temp.js"></script>
-    <script src="resources/scripts/axure/variables.js"></script>
-    <script src="resources/scripts/axure/drag.js"></script>
-    <script src="resources/scripts/axure/move.js"></script>
-    <script src="resources/scripts/axure/visibility.js"></script>
-    <script src="resources/scripts/axure/style.js"></script>
-    <script src="resources/scripts/axure/adaptive.js"></script>
-    <script src="resources/scripts/axure/tree.js"></script>
-    <script src="resources/scripts/axure/init.temp.js"></script>
-    <script src="resources/scripts/axure/legacy.js"></script>
-    <script src="resources/scripts/axure/viewer.js"></script>
-    <script src="resources/scripts/axure/math.js"></script>
-    <script src="resources/scripts/axure/jquery.nicescroll.min.js"></script>
-    <script src="data/document.js"></script>
-    <script src="files/products/data.js"></script>
-    <script type="text/javascript">
-      $axure.utils.getTransparentGifPath = function() { return 'resources/images/transparent.gif'; };
-      $axure.utils.getOtherPath = function() { return 'resources/Other.html'; };
-      $axure.utils.getReloadPath = function() { return 'resources/reload.html'; };
-    </script>
-  </head>
-  <body>
-    <div id="base" class="">
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محصولات | Flora</title>
+    <link rel="stylesheet" href="css/style.css">
 
-      <!-- Unnamed (Rectangle) -->
-      <div id="u38" class="ax_default box_1">
-        <div id="u38_div" class=""></div>
-        <div id="u38_text" class="text " style="display:none; visibility: hidden">
-          <p></p>
-        </div>
-      </div>
+    <style>
+        .shop-tools {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0 30px;
+        }
 
-      <!-- Unnamed (Rectangle) -->
-      <div id="u39" class="ax_default paragraph">
-        <div id="u39_div" class=""></div>
-        <div id="u39_text" class="text ">
-          <p><span>Flora</span></p>
-        </div>
-      </div>
+        .shop-tools input,
+        .shop-tools select {
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: white;
+            font-family: inherit;
+        }
 
-      <!-- Unnamed (Rectangle) -->
-      <div id="u40" class="ax_default label">
-        <div id="u40_div" class=""></div>
-        <div id="u40_text" class="text ">
-          <p><span>خانه</span></p>
-        </div>
-      </div>
+        .shop-tools input {
+            flex: 1;
+            min-width: 0;
+        }
 
-      <!-- Unnamed (Rectangle) -->
-      <div id="u41" class="ax_default label">
-        <div id="u41_div" class=""></div>
-        <div id="u41_text" class="text ">
-          <p><span>مشاهده محصولات</span></p>
-        </div>
-      </div>
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+            padding-bottom: 60px;
+        }
 
-      <!-- Unnamed (Rectangle) -->
-      <div id="u42" class="ax_default label">
-        <div id="u42_div" class=""></div>
-        <div id="u42_text" class="text " style="display:none; visibility: hidden">
-          <p></p>
-        </div>
-      </div>
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            padding: 18px;
+            text-align: center;
+            box-shadow: 0 4px 18px rgba(0,0,0,.05);
+            transition: .25s;
+        }
 
-      <!-- Unnamed (Rectangle) -->
-      <div id="u43" class="ax_default label">
-        <div id="u43_div" class=""></div>
-        <div id="u43_text" class="text ">
-          <p><span>جستجو</span></p>
-        </div>
-      </div>
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
 
-      <!-- Unnamed (Rectangle) -->
-      <div id="u44" class="ax_default label">
-        <div id="u44_div" class=""></div>
-        <div id="u44_text" class="text ">
-          <p><span>ورود/عضویت</span></p>
-        </div>
-      </div>
+   .product-image {
+    height: 180px;
+    background: #F7E8E9;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+}
 
-      <!-- Unnamed (Rectangle) -->
-      <div id="u45" class="ax_default label">
-        <div id="u45_div" class=""></div>
-        <div id="u45_text" class="text ">
-          <p><span>سبد خرید</span></p>
-        </div>
-      </div>
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
 
-      <!-- Unnamed (Rectangle) -->
-      <div id="u46" class="ax_default box_1">
-        <img id="u46_img" class="img " src="images/home/u13.svg"/>
-        <div id="u46_text" class="text " style="display:none; visibility: hidden">
-          <p></p>
-        </div>
-      </div>
+        .product-card h3 {
+            color: #385344;
+            margin-bottom: 8px;
+        }
 
-      <!-- Unnamed (Rectangle) -->
-      <div id="u47" class="ax_default box_1">
-        <div id="u47_div" class=""></div>
-        <div id="u47_text" class="text " style="display:none; visibility: hidden">
-          <p></p>
-        </div>
-      </div>
+        .product-card p {
+            color: #777;
+            font-size: 13px;
+            min-height: 48px;
+        }
 
-      <!-- Unnamed (Rectangle) -->
-      <div id="u48" class="ax_default paragraph">
-        <div id="u48_div" class=""></div>
-        <div id="u48_text" class="text ">
-          <p><span>درباره فلورا</span></p>
-        </div>
-      </div>
+        .product-card strong {
+            display: block;
+            color: #78977B;
+            margin: 12px 0;
+        }
 
-      <!-- Unnamed (Rectangle) -->
-      <div id="u49" class="ax_default paragraph">
-        <div id="u49_div" class=""></div>
-        <div id="u49_text" class="text ">
-          <p><span>ما در فلورا تلاش میکنیم مجموعه ای از محصولات</span></p><p><span>آرایشی و مراقبت پوستی و بهداشتی را گردآوری</span></p><p><span>کنیم تا تجربه ای دلنشین از زیبایی و مراقبت از خود</span></p><p><span>داشته باشی </span></p>
-        </div>
-      </div>
+        .product-card button {
+            width: 100%;
+            border: none;
+            background: #78977B;
+            color: white;
+            padding: 11px;
+            border-radius: 9px;
+            font-family: inherit;
+        }
 
-      <!-- Unnamed (Rectangle) -->
-      <div id="u50" class="ax_default paragraph">
-        <div id="u50_div" class=""></div>
-        <div id="u50_text" class="text ">
-          <p><span>ارتباط با ما</span></p>
-        </div>
-      </div>
+        .product-card button:hover {
+            background: #385344;
+        }
 
-      <!-- Unnamed (Rectangle) -->
-      <div id="u51" class="ax_default paragraph">
-        <div id="u51_div" class=""></div>
-        <div id="u51_text" class="text ">
-          <p><span>شماره تماس</span></p><p><span><br></span></p><p><span>ایمیل</span></p><p><span><br></span></p><p><span>اینستا گرام</span></p>
-        </div>
-      </div>
+        .product-name {
+            cursor: pointer;
+        }
 
-      <!-- Unnamed (Rectangle) -->
-      <div id="u52" class="ax_default paragraph">
-        <div id="u52_div" class=""></div>
-        <div id="u52_text" class="text ">
-          <p><span>۰۹۱۷۲۷۱۰۶۵۵</span></p>
-        </div>
-      </div>
+        @media(max-width: 850px) {
+            .products-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
 
-      <!-- Unnamed (Rectangle) -->
-      <div id="u53" class="ax_default paragraph">
-        <div id="u53_div" class=""></div>
-        <div id="u53_text" class="text ">
-          <p><span>flora.shop@gmail.com</span></p>
-        </div>
-      </div>
+        @media(max-width: 550px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
 
-      <!-- Unnamed (Rectangle) -->
-      <div id="u54" class="ax_default paragraph">
-        <div id="u54_div" class=""></div>
-        <div id="u54_text" class="text ">
-          <p><span>@flora.shop</span></p>
-        </div>
-      </div>
+            .shop-tools {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
 
-      <!-- Unnamed (Dynamic Panel) -->
-      <div id="u55" class="ax_default ax_default_hidden" style="display:none; visibility: hidden">
-        <div id="u55_state0" class="panel_state" data-label="State1" style="">
-          <div id="u55_state0_content" class="panel_state_content">
+<body>
 
-            <!-- Unnamed (Rectangle) -->
-            <div id="u56" class="ax_default box_1">
-              <div id="u56_div" class=""></div>
-              <div id="u56_text" class="text " style="display:none; visibility: hidden">
-                <p></p>
-              </div>
-            </div>
+<header class="header">
+    <div class="container nav">
+        <h1 class="logo">Flora<span>✿</span></h1>
 
-            <!-- Unnamed (Rectangle) -->
-            <div id="u57" class="ax_default paragraph">
-              <div id="u57_div" class=""></div>
-              <div id="u57_text" class="text ">
-                <p><span>&nbsp;</span></p>
-              </div>
-            </div>
-
-            <!-- Unnamed (Rectangle) -->
-            <div id="u58" class="ax_default paragraph">
-              <div id="u58_div" class=""></div>
-              <div id="u58_text" class="text " style="display:none; visibility: hidden">
-                <p></p>
-              </div>
-            </div>
-
-            <!-- Unnamed (Rectangle) -->
-            <div id="u59" class="ax_default paragraph">
-              <div id="u59_div" class=""></div>
-              <div id="u59_text" class="text ">
-                <p><span>به فلورا خوش آمدی</span></p>
-              </div>
-            </div>
-
-            <!-- Unnamed (Rectangle) -->
-            <div id="u60" class="ax_default paragraph">
-              <div id="u60_div" class=""></div>
-              <div id="u60_text" class="text " style="display:none; visibility: hidden">
-                <p></p>
-              </div>
-            </div>
-
-            <!-- Unnamed (Rectangle) -->
-            <div id="u61" class="ax_default paragraph">
-              <div id="u61_div" class=""></div>
-              <div id="u61_text" class="text ">
-                <p><span>نام کاربری</span></p>
-              </div>
-            </div>
-
-            <!-- Unnamed (Text Field) -->
-            <div id="u62" class="ax_default text_field">
-              <div id="u62_div" class=""></div>
-              <input id="u62_input" type="text" value="" class="u62_input"/>
-            </div>
-
-            <!-- Unnamed (Rectangle) -->
-            <div id="u63" class="ax_default button">
-              <div id="u63_div" class=""></div>
-              <div id="u63_text" class="text ">
-                <p><span>عضویت</span></p>
-              </div>
-            </div>
-
-            <!-- Unnamed (Rectangle) -->
-            <div id="u64" class="ax_default paragraph">
-              <img id="u64_img" class="img " src="images/home/u34.svg"/>
-              <div id="u64_text" class="text ">
-                <p><span>x</span></p>
-              </div>
-            </div>
-
-            <!-- Unnamed (Rectangle) -->
-            <div id="u65" class="ax_default paragraph">
-              <div id="u65_div" class=""></div>
-              <div id="u65_text" class="text ">
-                <p><span>رمز عبور</span></p>
-              </div>
-            </div>
-
-            <!-- Unnamed (Text Field) -->
-            <div id="u66" class="ax_default text_field">
-              <div id="u66_div" class=""></div>
-              <input id="u66_input" type="text" value="" class="u66_input"/>
-            </div>
-
-            <!-- Unnamed (Rectangle) -->
-            <div id="u67" class="ax_default button">
-              <div id="u67_div" class=""></div>
-              <div id="u67_text" class="text ">
-                <p><span>ورود</span></p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Unnamed (Rectangle) -->
-      <div id="u68" class="ax_default paragraph">
-        <div id="u68_div" class=""></div>
-        <div id="u68_text" class="text ">
-          <p><span>محصولات فلورا</span></p>
-        </div>
-      </div>
-
-      <!-- Unnamed (Rectangle) -->
-      <div id="u69" class="ax_default paragraph">
-        <div id="u69_div" class=""></div>
-        <div id="u69_text" class="text ">
-          <p><span>زیبایی و مراقبت به سبک تو</span></p>
-        </div>
-      </div>
-
-      <!-- Unnamed (Group) -->
-      <div id="u70" class="ax_default" data-left="539" data-top="471" data-width="300" data-height="400">
-
-        <!-- Unnamed (Group) -->
-        <div id="u71" class="ax_default" data-left="539" data-top="471" data-width="300" data-height="400">
-
-          <!-- Unnamed (Group) -->
-          <div id="u72" class="ax_default" data-left="539" data-top="471" data-width="300" data-height="400">
-
-            <!-- Unnamed (Rectangle) -->
-            <div id="u73" class="ax_default box_1">
-              <div id="u73_div" class=""></div>
-              <div id="u73_text" class="text " style="display:none; visibility: hidden">
-                <p></p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Unnamed (Image) -->
-        <div id="u74" class="ax_default image">
-          <img id="u74_img" class="img " src="images/products/u74.svg"/>
-          <div id="u74_text" class="text " style="display:none; visibility: hidden">
-            <p></p>
-          </div>
-        </div>
-
-        <!-- Unnamed (Rectangle) -->
-        <div id="u75" class="ax_default paragraph">
-          <div id="u75_div" class=""></div>
-          <div id="u75_text" class="text ">
-            <p><span>کانسیلر </span></p>
-          </div>
-        </div>
-
-        <!-- Unnamed (Rectangle) -->
-        <div id="u76" class="ax_default paragraph">
-          <div id="u76_div" class=""></div>
-          <div id="u76_text" class="text ">
-            <p><span>قیمت</span></p>
-          </div>
-        </div>
-
-        <!-- Unnamed (Rectangle) -->
-        <div id="u77" class="ax_default paragraph">
-          <div id="u77_div" class=""></div>
-          <div id="u77_text" class="text ">
-            <p><span>۴۴۵۰۰۰ تومان </span></p>
-          </div>
-        </div>
-
-        <!-- Unnamed (Rectangle) -->
-        <div id="u78" class="ax_default paragraph">
-          <div id="u78_div" class=""></div>
-          <div id="u78_text" class="text ">
-            <p><span>Tarte</span></p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Unnamed (Group) -->
-      <div id="u79" class="ax_default" data-left="116" data-top="471" data-width="300" data-height="400">
-
-        <!-- Unnamed (Group) -->
-        <div id="u80" class="ax_default" data-left="116" data-top="471" data-width="300" data-height="400">
-
-          <!-- Unnamed (Group) -->
-          <div id="u81" class="ax_default" data-left="116" data-top="471" data-width="300" data-height="400">
-
-            <!-- Unnamed (Rectangle) -->
-            <div id="u82" class="ax_default box_1">
-              <div id="u82_div" class=""></div>
-              <div id="u82_text" class="text " style="display:none; visibility: hidden">
-                <p></p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Unnamed (Rectangle) -->
-          <div id="u83" class="ax_default paragraph">
-            <div id="u83_div" class=""></div>
-            <div id="u83_text" class="text ">
-              <p><span>تینت ژله ای </span></p>
-            </div>
-          </div>
-
-          <!-- Unnamed (Rectangle) -->
-          <div id="u84" class="ax_default paragraph">
-            <div id="u84_div" class=""></div>
-            <div id="u84_text" class="text ">
-              <p><span>قیمت</span></p>
-            </div>
-          </div>
-
-          <!-- Unnamed (Rectangle) -->
-          <div id="u85" class="ax_default paragraph">
-            <div id="u85_div" class=""></div>
-            <div id="u85_text" class="text ">
-              <p><span>۴۳۸۴۵۰ تومان </span></p>
-            </div>
-          </div>
-
-          <!-- Unnamed (Image) -->
-          <div id="u86" class="ax_default image">
-            <img id="u86_img" class="img " src="images/products/u86.svg"/>
-            <div id="u86_text" class="text " style="display:none; visibility: hidden">
-              <p></p>
-            </div>
-          </div>
-
-          <!-- Unnamed (Rectangle) -->
-          <div id="u87" class="ax_default paragraph">
-            <div id="u87_div" class=""></div>
-            <div id="u87_text" class="text ">
-              <p><span>Milk Makeup</span></p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Unnamed (Group) -->
-      <div id="u88" class="ax_default" data-left="962" data-top="472" data-width="300" data-height="400">
-
-        <!-- Unnamed (Group) -->
-        <div id="u89" class="ax_default" data-left="962" data-top="472" data-width="300" data-height="400">
-
-          <!-- Unnamed (Group) -->
-          <div id="u90" class="ax_default" data-left="962" data-top="472" data-width="300" data-height="400">
-
-            <!-- Unnamed (Rectangle) -->
-            <div id="u91" class="ax_default box_1">
-              <div id="u91_div" class=""></div>
-              <div id="u91_text" class="text " style="display:none; visibility: hidden">
-                <p></p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Unnamed (Rectangle) -->
-        <div id="u92" class="ax_default paragraph">
-          <div id="u92_div" class=""></div>
-          <div id="u92_text" class="text ">
-            <p><span>ریمل</span></p>
-          </div>
-        </div>
-
-        <!-- Unnamed (Rectangle) -->
-        <div id="u93" class="ax_default paragraph">
-          <div id="u93_div" class=""></div>
-          <div id="u93_text" class="text ">
-            <p><span>قیمت</span></p>
-          </div>
-        </div>
-
-        <!-- Unnamed (Rectangle) -->
-        <div id="u94" class="ax_default paragraph">
-          <div id="u94_div" class=""></div>
-          <div id="u94_text" class="text ">
-            <p><span>۳۷۶۰۰۰ تومان </span></p>
-          </div>
-        </div>
-
-        <!-- Unnamed (Image) -->
-        <div id="u95" class="ax_default image">
-          <img id="u95_img" class="img " src="images/products/u95.svg"/>
-          <div id="u95_text" class="text " style="display:none; visibility: hidden">
-            <p></p>
-          </div>
-        </div>
-
-        <!-- Unnamed (Rectangle) -->
-        <div id="u96" class="ax_default paragraph">
-          <div id="u96_div" class=""></div>
-          <div id="u96_text" class="text ">
-            <p><span>Lash Paradise</span></p>
-          </div>
-        </div>
-      </div>
+        <nav>
+            <a href="index.html">خانه</a>
+            <a href="products.html">محصولات</a>
+            <a href="cart.html">سبد خرید</a>
+            <a href="orders.html">سفارش‌های من</a>
+        </nav>
     </div>
-    <script src="resources/scripts/axure/ios.js"></script>
-  </body>
+</header>
+
+<main class="container">
+
+    <section class="page-title">
+        <h2>محصولات فلورا</h2>
+        <p>زیبایی و مراقبت به سبک تو 🌷</p>
+    </section>
+
+    <section class="shop-tools">
+        <input
+            type="search"
+            id="productSearch"
+            placeholder="جستجوی محصول..."
+        >
+
+        <select id="categoryFilter">
+            <option value="all">همه محصولات</option>
+            <option value="face">آرایش صورت</option>
+            <option value="lips">آرایش لب</option>
+            <option value="eyes">آرایش چشم</option>
+            <option value="skincare">مراقبت پوست</option>
+            <option value="haircare">مراقبت مو</option>
+        </select>
+    </section>
+
+    <section class="products-grid">
+
+        <article class="product-card" data-name="کانسیلر" data-category="face">
+ <div class="product-image">💄</div>
+            <h3 class="product-name" onclick="openProduct('کانسیلر')">کانسیلر</h3>
+            <p>پوشش تیرگی و لک‌های پوست</p>
+            <strong>۴۴۵,۰۰۰ تومان</strong>
+            <button onclick="addToCart('کانسیلر',445000)">افزودن به سبد خرید</button>
+        </article>
+
+        <article class="product-card" data-name="تینت ژله ای" data-category="lips">
+    <div class="product-image">💋</div>
+</div>
+            <h3 class="product-name" onclick="openProduct('تینت ژله ای')">تینت ژله‌ای</h3>
+            <p>بافت سبک با رنگ طبیعی</p>
+            <strong>۴۳۸,۴۵۰ تومان</strong>
+            <button onclick="addToCart('تینت ژله ای',438450)">افزودن به سبد خرید</button>
+        </article>
+
+        <article class="product-card" data-name="ریمل" data-category="eyes">
+ <div class="product-image">👁️</div>
+</div>
+            <h3 class="product-name" onclick="openProduct('ریمل')">ریمل</h3>
+            <p>افزایش حجم و زیبایی مژه‌ها</p>
+            <strong>۳۷۶,۰۰۰ تومان</strong>
+            <button onclick="addToCart('ریمل',376000)">افزودن به سبد خرید</button>
+        </article>
+
+        <article class="product-card" data-name="شوینده صورت" data-category="skincare">
+<div class="product-image">🧴</div>
+            <h3 class="product-name" onclick="openProduct('شوینده صورت')">شوینده صورت</h3>
+            <p>پاکسازی ملایم روزانه پوست</p>
+            <strong>۳۲۰,۰۰۰ تومان</strong>
+            <button onclick="addToCart('شوینده صورت',320000)">افزودن به سبد خرید</button>
+        </article>
+
+        <article class="product-card" data-name="ضد آفتاب" data-category="skincare">
+  <div class="product-image">☀️</div>
+            <h3 class="product-name" onclick="openProduct('ضد آفتاب')">ضد آفتاب</h3>
+            <p>محافظت روزانه از پوست</p>
+            <strong>۴۸۰,۰۰۰ تومان</strong>
+            <button onclick="addToCart('ضد آفتاب',480000)">افزودن به سبد خرید</button>
+        </article>
+
+        <article class="product-card" data-name="آبرسان" data-category="skincare">
+<div class="product-image">✨</div>
+            <h3 class="product-name" onclick="openProduct('آبرسان')">آبرسان</h3>
+            <p>حفظ رطوبت و شادابی پوست</p>
+            <strong>۳۹۵,۰۰۰ تومان</strong>
+            <button onclick="addToCart('آبرسان',395000)">افزودن به سبد خرید</button>
+        </article>
+
+        <article class="product-card" data-name="شامپو مو" data-category="haircare">
+<div class="product-image">🧴</div>
+            <h3 class="product-name" onclick="openProduct('شامپو مو')">شامپو مو</h3>
+            <p>پاکسازی و مراقبت از مو</p>
+            <strong>۲۸۵,۰۰۰ تومان</strong>
+            <button onclick="addToCart('شامپو مو',285000)">افزودن به سبد خرید</button>
+        </article>
+
+        <article class="product-card" data-name="ماسک مو" data-category="haircare">
+  <div class="product-image">🫧</div>
+            <h3 class="product-name" onclick="openProduct('ماسک مو')">ماسک مو</h3>
+            <p>نرمی و مراقبت از ساقه مو</p>
+            <strong>۳۴۰,۰۰۰ تومان</strong>
+            <button onclick="addToCart('ماسک مو',340000)">افزودن به سبد خرید</button>
+        </article>
+
+    </section>
+
+    <p id="noProducts" style="display:none;text-align:center;padding:30px;">
+        محصولی پیدا نشد 🌸
+    </p>
+
+</main>
+
+<script src="js/script.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const search = document.getElementById("productSearch");
+    const category = document.getElementById("categoryFilter");
+    const cards = document.querySelectorAll(".product-card");
+    const noProducts = document.getElementById("noProducts");
+
+    function filterProducts() {
+        const query = search.value.trim().toLowerCase();
+        const selectedCategory = category.value;
+        let visibleCount = 0;
+
+        cards.forEach(function(card) {
+            const name = card.dataset.name.toLowerCase();
+            const matchesSearch = name.includes(query);
+            const matchesCategory =
+                selectedCategory === "all" ||
+                card.dataset.category === selectedCategory;
+
+            const show = matchesSearch && matchesCategory;
+
+            card.style.display = show ? "" : "none";
+
+            if (show) visibleCount++;
+        });
+
+        noProducts.style.display = visibleCount === 0 ? "block" : "none";
+    }
+
+    search.addEventListener("input", filterProducts);
+    category.addEventListener("change", filterProducts);
+
+});
+</script>
+
+</body>
 </html>

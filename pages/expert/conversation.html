@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مکالمه با مشتری | پنل کارشناس فلورا</title>
+</head>
+<body>
+
+    <main class="conversation-container">
+
+        <header>
+            <h1>مکالمه با مشتری</h1>
+            <p>مشاهده تاریخچه پیام‌ها و پاسخ‌گویی به مشتری</p>
+        </header>
+
+        <section id="conversationDetails">
+            <p>در حال دریافت اطلاعات درخواست...</p>
+        </section>
+
+        <section>
+            <h2>تاریخچه مکالمه</h2>
+
+            <div id="messagesList">
+                <p>در حال دریافت پیام‌ها...</p>
+            </div>
+        </section>
+
+        <section id="sendMessageSection">
+
+            <h2>ارسال پاسخ جدید</h2>
+
+            <form id="messageForm">
+
+                <label for="messageInput">متن پاسخ کارشناس:</label>
+
+                <textarea
+                    id="messageInput"
+                    rows="4"
+                    placeholder="پاسخ خود را بنویسید..."
+                    required
+                ></textarea>
+
+                <button type="submit">
+                    ارسال پاسخ
+                </button>
+
+            </form>
+
+        </section>
+
+        <footer>
+            <a href="dashboard.html">
+                بازگشت به پنل کارشناس
+            </a>
+        </footer>
+
+    </main>
+
+    <script type="module" src="../../js/expert/conversation.js"></script>
+
+</body>
+</html>
