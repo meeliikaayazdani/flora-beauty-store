@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پنل مدیریت فروشگاه</title>
+<link rel="stylesheet" href="admin_panel.css">
+</head>
+<body>
+<section class="login-screen" id="loginScreen">
+ <div class="login-card">
+  <div class="brand-mark">M</div><h1>ورود به پنل مدیریت</h1><p>برای ادامه، اطلاعات حساب مدیریت را وارد کنید.</p>
+  <form id="loginForm">
+   <div class="field"><label>نام کاربری</label><input id="username" required placeholder="نام کاربری را وارد کنید"></div>
+   <div class="field"><label>رمز عبور</label><input id="password" type="password" required placeholder="رمز عبور را وارد کنید"></div>
+   <button class="primary" type="submit">ورود به پنل</button>
+  </form>
+  <div class="hint">ورود آزمایشی: admin / 1234</div>
+ </div>
+</section>
+<div class="app" id="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brand-mark">M</div><div><strong>مدیریت فروشگاه</strong><small>پنل کنترل سایت</small></div></div>
+ <div class="nav-label">منوی اصلی</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">▦</span>داشبورد</button>
+  <button data-page="discounts"><span class="ico">٪</span>تخفیف‌ها و کدها</button>
+  <button data-page="products"><span class="ico">□</span>تأیید محصولات</button>
+  <button data-page="orders"><span class="ico">▤</span>مدیریت سفارش‌ها</button>
+  <button data-page="content"><span class="ico">▧</span>مدیریت محتوا</button>
+  <button data-page="customers"><span class="ico">♙</span>حساب مشتریان</button>
+  <button data-page="support"><span class="ico">✉</span>درخواست‌های پشتیبانی</button>
+  <button data-page="managementRequests"><span class="ico">↗</span>ارجاع کارشناسان به مدیریت</button>
+ </nav>
+ <div class="sidebar-foot">نسخه نمایشی پنل مدیریت<br>© ۱۴۰۵</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" id="mobileMenu">☰</button><h2 id="topTitle">داشبورد</h2></div><div class="admin"><div class="avatar">A</div><span>مدیر سایت</span><button class="btn" id="logout">خروج</button></div></header>
+ <div class="content">
+  <section class="page active" id="dashboard">
+   <div class="page-head"><div><h1>داشبورد مدیریت</h1><p>خلاصه‌ای از وضعیت فروشگاه در یک نگاه</p></div><span class="badge green">سیستم فعال است</span></div>
+   <div class="stats">
+    <div class="stat"><span>فروش کل</span><strong>۲۴,۸۵۰,۰۰۰</strong><small>↑ ۱۲٪ نسبت به ماه قبل</small></div>
+    <div class="stat"><span>سفارش‌های جدید</span><strong id="orderCount">۱۲۸</strong><small>در انتظار بررسی</small></div>
+    <div class="stat"><span>مشتریان</span><strong id="customerCount">۸۶۴</strong><small>حساب ثبت‌شده</small></div>
+    <div class="stat"><span>محصولات در انتظار</span><strong id="pendingCount">۷</strong><small>نیازمند تأیید مدیر</small></div>
+   </div>
+   <div class="panel"><h3>آخرین سفارش‌ها</h3><div class="table-wrap"><table class="table"><thead><tr><th>شماره سفارش</th><th>مشتری</th><th>تاریخ</th><th>مبلغ (تومان)</th><th>وضعیت</th></tr></thead><tbody id="dashboardOrders"></tbody></table></div></div>
+  </section>
+  <section class="page" id="discounts">
+   <div class="page-head"><div><h1>مدیریت تخفیف‌ها و کدهای تخفیف</h1><p>ساخت و مدیریت کدهای تخفیف فروشگاه</p></div><button class="primary" onclick="openModal('discountModal')">＋ کد تخفیف جدید</button></div>
+   <div class="toolbar"><input class="search" placeholder="جست‌وجوی کد تخفیف..." oninput="filterTable(this,'discountTable')"></div>
+   <div class="table-wrap"><table class="table" id="discountTable"><thead><tr><th>کد</th><th>میزان تخفیف</th><th>تاریخ پایان</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="discountRows"></tbody></table></div>
+  </section>
+  <section class="page" id="products">
+   <div class="page-head"><div><h1>تأیید و نظارت بر محصولات</h1><p>محصولات ثبت‌شده را بررسی و تعیین وضعیت کنید.</p></div></div>
+   <div class="toolbar"><input class="search" placeholder="جست‌وجوی محصول..." oninput="filterTable(this,'productTable')"><select id="productFilter" onchange="renderProducts()"><option value="all">همه وضعیت‌ها</option><option value="pending">در انتظار تأیید</option><option value="approved">تأیید شده</option><option value="rejected">رد شده</option></select></div>
+   <div class="table-wrap"><table class="table" id="productTable"><thead><tr><th>نام محصول</th><th>دسته‌بندی</th><th>قیمت</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="productRows"></tbody></table></div>
+  </section>
+  <section class="page" id="orders">
+   <div class="page-head"><div><h1>مدیریت سفارش‌ها</h1><p>پیگیری و به‌روزرسانی سفارش مشتریان</p></div></div>
+   <div class="toolbar"><input class="search" placeholder="جست‌وجوی سفارش یا مشتری..." oninput="filterTable(this,'orderTable')"><select id="orderFilter" onchange="renderOrders()"><option value="all">همه سفارش‌ها</option><option>در حال پردازش</option><option>ارسال شده</option><option>تحویل شده</option></select></div>
+   <div class="table-wrap"><table class="table" id="orderTable"><thead><tr><th>شماره</th><th>مشتری</th><th>تاریخ</th><th>مبلغ</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="orderRows"></tbody></table></div>
+  </section>
+  <section class="page" id="content">
+   <div class="page-head"><div><h1>مدیریت محتوای سایت</h1><p>مدیریت مطالب، صفحات و اطلاعیه‌های سایت</p></div><button class="primary" onclick="openModal('contentModal')">＋ افزودن محتوا</button></div>
+   <div class="table-wrap"><table class="table"><thead><tr><th>عنوان</th><th>نوع محتوا</th><th>آخرین ویرایش</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="contentRows"></tbody></table></div>
+  </section>
+  <section class="page" id="customers">
+   <div class="page-head"><div><h1>مدیریت حساب مشتریان</h1><p>مشاهده و مدیریت حساب‌های کاربری</p></div></div>
+   <div class="toolbar"><input class="search" placeholder="جست‌وجوی نام یا شماره..." oninput="filterTable(this,'customerTable')"></div>
+   <div class="table-wrap"><table class="table" id="customerTable"><thead><tr><th>نام مشتری</th><th>شماره تماس</th><th>تعداد سفارش</th><th>وضعیت حساب</th><th>عملیات</th></tr></thead><tbody id="customerRows"></tbody></table></div>
+  </section>
+  <section class="page" id="managementRequests">
+   <div class="page-head"><div><h1>درخواست‌های ارجاع‌شده از کارشناسان</h1><p>درخواست‌هایی که کارشناس برای بررسی مدیریت ارجاع داده است.</p></div><button class="btn" type="button" onclick="renderManagementRequests()">به‌روزرسانی فهرست</button></div>
+   <div class="request-types" role="group" aria-label="نوع درخواست ارجاع‌شده">
+    <button type="button" class="request-type-btn active" data-request-kind="all" onclick="setManagementKind('all',this)">همه درخواست‌ها <span id="allRequestCount">۰</span></button>
+    <button type="button" class="request-type-btn" data-request-kind="product" onclick="setManagementKind('product',this)">ارجاع برای بررسی / تأیید <span id="productRequestCount">۰</span></button>
+    <button type="button" class="request-type-btn" data-request-kind="consultation" onclick="setManagementKind('consultation',this)">مشاوره همراه نظر کارشناس <span id="consultationRequestCount">۰</span></button>
+   </div>
+   <div class="request-kind-help" id="managementKindHelp">همه درخواست‌هایی که کارشناس برای تصمیم‌گیری یا بررسی به مدیریت فرستاده است نمایش داده می‌شوند.</div>
+   <div class="toolbar"><input class="search" id="managementSearch" placeholder="جست‌وجوی نام، کد یا موضوع..." oninput="renderManagementRequests()"><select id="managementStatusFilter" onchange="renderManagementRequests()"><option value="all">همه وضعیت‌ها</option><option value="باز">باز</option><option value="در انتظار بررسی">در انتظار بررسی</option><option value="بررسی شده">بررسی شده</option><option value="بسته شده">بسته شده</option></select><select id="managementPriorityFilter" onchange="renderManagementRequests()"><option value="all">همه اولویت‌ها</option><option value="زیاد">زیاد</option><option value="متوسط">متوسط</option><option value="کم">کم</option></select></div>
+   <div class="panel request-summary"><strong id="managementRequestCount">۰ درخواست</strong><span>منبع اطلاعات: LocalStorage / floraManagementRequests</span></div>
+   <div class="table-wrap"><table class="table" id="managementRequestsTable"><thead><tr><th>کد درخواست</th><th>نوع ارجاع</th><th>نام مشتری</th><th>موضوع</th><th>نوع پوست</th><th>اولویت</th><th>تاریخ ثبت</th><th>وضعیت</th><th>جزئیات</th></tr></thead><tbody id="managementRequestRows"></tbody></table></div>
+   <p class="notice">حالت اول: ارجاع کارشناس برای تأیید محصول یا بررسی تخصصی. حالت دوم: ارسال درخواست مشاوره مشتری همراه با نظر کارشناس برای تصمیم مدیریت. هر دو از کلید floraManagementRequests خوانده می‌شوند؛ floraConsultations منبع این فهرست نیست.</p>
+  </section>
+  <section class="page" id="support">
+   <div class="page-head"><div><h1>مدیریت درخواست‌های پشتیبانی</h1><p>بررسی پیام‌ها و پاسخ‌گویی به مشتریان</p></div></div>
+   <div class="toolbar"><input class="search" placeholder="جست‌وجوی درخواست..." oninput="filterTable(this,'supportTable')"><select id="supportFilter" onchange="renderSupport()"><option value="all">همه درخواست‌ها</option><option>باز</option><option>پاسخ داده شده</option></select></div>
+   <div class="table-wrap"><table class="table" id="supportTable"><thead><tr><th>کد درخواست</th><th>مشتری</th><th>موضوع</th><th>تاریخ</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="supportRows"></tbody></table></div>
+  </section>
+ </div>
+</main>
+</div>
+
+<div class="modal-backdrop" id="managementRequestModal"><div class="modal management-detail-modal"><div class="modal-head"><h3>جزئیات درخواست ارجاع‌شده</h3><button class="close" type="button" onclick="closeModal('managementRequestModal')">×</button></div><div id="managementRequestDetails" class="request-details"></div><div class="modal-actions"><button class="secondary" type="button" onclick="closeModal('managementRequestModal')">بستن</button></div></div></div>
+<div class="modal-backdrop" id="discountModal"><div class="modal"><div class="modal-head"><h3>ایجاد کد تخفیف</h3><button class="close" onclick="closeModal('discountModal')">×</button></div><form id="discountForm"><div class="field"><label>کد تخفیف</label><input id="discountCode" required placeholder="مثلاً OFF20"></div><div class="form-grid"><div class="field"><label>درصد تخفیف</label><input id="discountPercent" type="number" min="1" max="100" required></div><div class="field"><label>تاریخ پایان</label><input id="discountDate" type="date" required></div></div><div class="modal-actions"><button type="button" class="secondary" onclick="closeModal('discountModal')">انصراف</button><button class="primary">ثبت کد</button></div></form></div></div>
+<div class="modal-backdrop" id="contentModal"><div class="modal"><div class="modal-head"><h3>افزودن محتوای جدید</h3><button class="close" onclick="closeModal('contentModal')">×</button></div><form id="contentForm"><div class="field"><label>عنوان محتوا</label><input id="contentTitle" required></div><div class="field"><label>نوع محتوا</label><select id="contentType"><option>مقاله</option><option>صفحه</option><option>اطلاعیه</option></select></div><div class="field"><label>متن کوتاه</label><textarea id="contentText" rows="3" placeholder="توضیحات محتوا..."></textarea></div><div class="modal-actions"><button type="button" class="secondary" onclick="closeModal('contentModal')">انصراف</button><button class="primary">ثبت محتوا</button></div></form></div></div>
+<div class="modal-backdrop" id="replyModal"><div class="modal"><div class="modal-head"><h3>پاسخ به درخواست پشتیبانی</h3><button class="close" onclick="closeModal('replyModal')">×</button></div><form id="replyForm"><input type="hidden" id="replyId"><div class="field"><label>متن پاسخ</label><textarea id="replyText" rows="4" required placeholder="پاسخ خود را بنویسید..."></textarea></div><div class="modal-actions"><button type="button" class="secondary" onclick="closeModal('replyModal')">انصراف</button><button class="primary">ارسال پاسخ</button></div></form></div></div>
+
+<script src="admin_panel.js" defer></script>
+</body>
+</html>
