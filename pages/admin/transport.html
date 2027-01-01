@@ -1,0 +1,157 @@
+﻿<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مدیریت حمل‌ونقل | Flora Beauty</title>
+
+    <link rel="stylesheet" href="styles/transport.css" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <div>
+          <h1>مدیریت حمل‌ونقل</h1>
+          <p class="subtitle">
+            ثبت بسته‌ها و مدیریت ارسال سفارش‌های Flora Beauty
+          </p>
+        </div>
+
+        <a href="operations.html" class="back-btn">بازگشت به داشبورد</a>
+      </header>
+
+      <div class="stats">
+        <div class="stat-card">
+          <p>سفارش‌های در انتظار ارسال</p>
+          <h2 id="readyCount">3</h2>
+        </div>
+
+        <div class="stat-card">
+          <p>تحویل‌شده به شرکت حمل‌ونقل</p>
+          <h2 id="sentCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+          <p>کل سفارش‌ها</p>
+          <h2 id="totalCount">3</h2>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>فهرست سفارش‌ها</h2>
+
+        <input
+          type="text"
+          id="searchInput"
+          class="search"
+          placeholder="جست‌وجو بر اساس شماره سفارش یا نام مشتری..."
+          oninput="searchOrders()"
+        />
+
+        <table>
+          <thead>
+            <tr>
+              <th>شماره سفارش</th>
+              <th>نام مشتری</th>
+              <th>محصول</th>
+              <th>شرکت حمل‌ونقل</th>
+              <th>کد رهگیری</th>
+              <th>وضعیت</th>
+              <th>عملیات</th>
+            </tr>
+          </thead>
+
+          <tbody id="ordersTable">
+            <tr>
+              <td>FL-1001</td>
+              <td>سارا احمدی</td>
+              <td>ضد آفتاب ISDIN</td>
+              <td class="company">-</td>
+              <td class="tracking">-</td>
+              <td><span class="status">در انتظار ارسال</span></td>
+              <td>
+                <button onclick="editShipment(this)">ثبت ارسال</button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>FL-1002</td>
+              <td>نگار محمدی</td>
+              <td>کانسیلر Tarte</td>
+              <td class="company">-</td>
+              <td class="tracking">-</td>
+              <td><span class="status">در انتظار ارسال</span></td>
+              <td>
+                <button onclick="editShipment(this)">ثبت ارسال</button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>FL-1003</td>
+              <td>مریم رضایی</td>
+              <td>تونر Anua</td>
+              <td class="company">-</td>
+              <td class="tracking">-</td>
+              <td><span class="status">در انتظار ارسال</span></td>
+              <td>
+                <button onclick="editShipment(this)">ثبت ارسال</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="empty-message" id="emptyMessage">
+          سفارشی با این مشخصات پیدا نشد.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2>ثبت اطلاعات ارسال بسته</h2>
+
+        <form id="shipmentForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="orderId">شماره سفارش</label>
+              <select id="orderId" required>
+                <option value="">انتخاب سفارش</option>
+                <option value="FL-1001">FL-1001</option>
+                <option value="FL-1002">FL-1002</option>
+                <option value="FL-1003">FL-1003</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="company">شرکت حمل‌ونقل</label>
+              <select id="company" required>
+                <option value="">انتخاب شرکت</option>
+                <option value="پست پیشتاز">پست پیشتاز</option>
+                <option value="تیپاکس">تیپاکس</option>
+                <option value="چاپار">چاپار</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="trackingCode">کد رهگیری</label>
+              <input
+                type="text"
+                id="trackingCode"
+                placeholder="مثلاً TP458921"
+                required
+              />
+            </div>
+          </div>
+
+          <button type="submit">ثبت اطلاعات ارسال</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="scripts/transport.js"></script>
+  </body>
+</html>

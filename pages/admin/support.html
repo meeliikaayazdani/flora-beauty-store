@@ -1,0 +1,146 @@
+﻿<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>پشتیبانی آنلاین | Flora Beauty</title>
+    <link rel="stylesheet" href="styles/support.css" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <div>
+          <h1>پشتیبانی آنلاین</h1>
+          <p class="subtitle">مدیریت درخواست‌های مشاوره مشتریان Flora Beauty</p>
+        </div>
+
+        <a href="operations.html" class="back-btn">بازگشت به داشبورد</a>
+      </header>
+
+      <div class="stats">
+        <div class="stat-card">
+          <p>کل درخواست‌ها</p>
+          <h2 id="totalCount">3</h2>
+        </div>
+
+        <div class="stat-card">
+          <p>در انتظار پاسخ</p>
+          <h2 id="pendingCount">3</h2>
+        </div>
+
+        <div class="stat-card">
+          <p>پاسخ داده شده</p>
+          <h2 id="answeredCount">0</h2>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>درخواست‌های مشاوره مشتریان</h2>
+
+        <div class="request-list" id="requestList">
+          <div class="request-card" data-id="CS-1001">
+            <h3>درخواست شماره CS-1001</h3>
+            <p><strong>نام مشتری:</strong> سارا احمدی</p>
+            <p><strong>نوع پوست:</strong> مختلط</p>
+            <p><strong>موضوع درخواست:</strong> انتخاب ضد آفتاب مناسب</p>
+            <p>
+              <strong>توضیحات:</strong> مشتری درباره انتخاب ضد آفتاب مناسب برای
+              پوست خود سؤال دارد.
+            </p>
+
+            <div class="details">
+              <strong>محصول پیشنهادی:</strong> ضد آفتاب ISDIN
+            </div>
+
+            <span class="status">در انتظار پاسخ</span>
+            <br />
+            <button onclick="selectRequest('CS-1001')">پاسخ به درخواست</button>
+          </div>
+
+          <div class="request-card" data-id="CS-1002">
+            <h3>درخواست شماره CS-1002</h3>
+            <p><strong>نام مشتری:</strong> نگار محمدی</p>
+            <p><strong>نوع پوست:</strong> خشک</p>
+            <p><strong>موضوع درخواست:</strong> انتخاب کانسیلر</p>
+            <p>
+              <strong>توضیحات:</strong> مشتری برای انتخاب کانسیلر مناسب درخواست
+              راهنمایی دارد.
+            </p>
+
+            <div class="details">
+              <strong>محصول پیشنهادی:</strong> کانسیلر Tarte
+            </div>
+
+            <span class="status">در انتظار پاسخ</span>
+            <br />
+            <button onclick="selectRequest('CS-1002')">پاسخ به درخواست</button>
+          </div>
+
+          <div class="request-card" data-id="CS-1003">
+            <h3>درخواست شماره CS-1003</h3>
+            <p><strong>نام مشتری:</strong> مریم رضایی</p>
+            <p><strong>نوع پوست:</strong> چرب</p>
+            <p><strong>موضوع درخواست:</strong> انتخاب تونر</p>
+            <p>
+              <strong>توضیحات:</strong> مشتری درباره انتخاب تونر مناسب برای
+              روتین پوستی خود سؤال دارد.
+            </p>
+
+            <div class="details">
+              <strong>محصول پیشنهادی:</strong> تونر Anua
+            </div>
+
+            <span class="status">در انتظار پاسخ</span>
+            <br />
+            <button onclick="selectRequest('CS-1003')">پاسخ به درخواست</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="responseSection">
+        <h2>ثبت پاسخ یا ارجاع درخواست</h2>
+
+        <form id="supportForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="requestId">شماره درخواست</label>
+              <select id="requestId" required>
+                <option value="">انتخاب درخواست</option>
+                <option value="CS-1001">CS-1001</option>
+                <option value="CS-1002">CS-1002</option>
+                <option value="CS-1003">CS-1003</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="actionType">نوع عملیات</label>
+              <select id="actionType" required>
+                <option value="">انتخاب عملیات</option>
+                <option value="answered">ثبت پاسخ</option>
+                <option value="referred">ارجاع به کارشناس</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label for="responseText">متن پاسخ یا توضیحات ارجاع</label>
+              <textarea
+                id="responseText"
+                placeholder="متن پاسخ مشتری یا دلیل ارجاع درخواست را وارد کنید..."
+                required
+              ></textarea>
+            </div>
+          </div>
+
+          <button type="submit">ثبت اطلاعات</button>
+        </form>
+      </div>
+    </div>
+    <script src="scripts/support.js"></script>
+  </body>
+</html>

@@ -1,0 +1,131 @@
+﻿<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flora | مدیریت انبار</title>
+    <link rel="stylesheet" href="styles/warehouse.css" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;200;300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <header>
+      <h1>Flora Beauty Store</h1>
+      <a href="operations.html">بازگشت به پنل عملیات</a>
+    </header>
+
+    <main class="container">
+      <h2>مدیریت انبار 🌿</h2>
+      <p class="description">
+        مدیریت سفارش‌ها، بررسی موجودی محصولات و آماده‌سازی مرسوله‌ها
+      </p>
+
+      <section class="stats">
+        <div class="stat-card">
+          <h3>سفارش‌های جدید</h3>
+          <p>۱۲</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>در حال بسته‌بندی</h3>
+          <p>۵</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>آماده ارسال</h3>
+          <p>۸</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3>لیست سفارش‌ها</h3>
+
+        <table>
+          <thead>
+            <tr>
+              <th>شماره سفارش</th>
+              <th>نام مشتری</th>
+              <th>محصول</th>
+              <th>وضعیت</th>
+              <th>عملیات</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>FL-1001</td>
+              <td>سارا احمدی</td>
+              <td>ضد آفتاب ISDIN</td>
+              <td><span class="status">جدید</span></td>
+              <td>
+                <button onclick="updateOrder(this)">شروع بسته‌بندی</button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>FL-1002</td>
+              <td>نگار محمدی</td>
+              <td>کانسیلر Tarte</td>
+              <td><span class="status">در حال بسته‌بندی</span></td>
+              <td>
+                <button onclick="updateOrder(this)">ثبت آماده ارسال</button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>FL-1003</td>
+              <td>مریم رضایی</td>
+              <td>تونر Anua</td>
+              <td><span class="status">جدید</span></td>
+              <td>
+                <button onclick="updateOrder(this)">شروع بسته‌بندی</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel">
+        <h3>موجودی محصولات</h3>
+
+        <table>
+          <thead>
+            <tr>
+              <th>نام محصول</th>
+              <th>موجودی</th>
+              <th>وضعیت موجودی</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>ضد آفتاب ISDIN</td>
+              <td>۲۵</td>
+              <td>موجود</td>
+            </tr>
+
+            <tr>
+              <td>کانسیلر Tarte</td>
+              <td>۸</td>
+              <td>موجودی محدود</td>
+            </tr>
+
+            <tr>
+              <td>تونر Anua</td>
+              <td>۳۲</td>
+              <td>موجود</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer>© Flora Beauty Store | تمامی حقوق محفوظ است.</footer>
+
+    <script src="scripts/warehouse.js"></script>
+  </body>
+</html>
